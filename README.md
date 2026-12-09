@@ -13,70 +13,67 @@
 
 ---
 
-## Status
+## Meal photo analysis
 
-**Phase 1 — Architecture and design: complete.** Phase 2 — walking skeleton: started.
+Upload a single photo. The app identifies visible foods, estimates each portion, and retrieves per-100 g values from the bundled IFCT 2017 and USDA FoodData Central records. The report shows component estimates, uncertainty, the source of each reported nutrient, and questions for uncertain items. You can correct an item, add a missed item, or delete the report and its photo.
 
-What is implemented so far (under `src/`, offline, `MOCK_MODE=1`):
+React uses shadcn/ui and AI SDK components from the shadcn.io registry. Express serves the frontend and proxies requests to FastAPI. LangGraph coordinates analysis, SQLite stores results, and Python computes nutrition.
 
-- **Data architecture** — Pydantic v2 schemas for `AnalysisResponse`, components, nutrients, questions, provenance (`src/core/schemas.py`).
-- **Database** — SQLite with the full DDL from `docs/04-data-model.md` (16+ tables: `food`, `food_nutrient`, `analysis`, `analysis_component`, `clarification`, `feedback`, `llm_call`, ...), WAL mode, foreign keys, plus a seed with 25 demo foods and 7 nutrients (`src/db/`).
-- **Nutrition arithmetic** — pure Python, NULL-preserving, kJ → kcal conversion, unit-tested (`src/core/nutrition.py`).
-- **Confidence + clarification** — feature fusion, hard caps, isotonic calibration hook, question ranking (`src/core/confidence.py`, `src/core/clarify.py`).
-- **LangGraph management** — typed state, 7 agent nodes (router, perception, retrieval, portion, calculator, critic, clarifier) and a runnable pipeline with a plain-Python fallback when `langgraph` is unavailable (`src/agents/`).
-- **Mock provider path** — deterministic decomposition keyed by image hash; the full pipeline runs end-to-end offline.
+## Hosted vision API — bring your own key
 
-In progress / not yet wired: ChromaDB vector store (design complete, in-memory stub in place pending `chromadb` install), FastAPI routes, Streamlit UI, live VLM provider.
+**No API key is bundled with this repo, and none belongs in git.** Live analysis is bring-your-own-key: copy [.env.example](.env.example) to `.env` (already gitignored), fill in **one** provider's key, set `MOCK_MODE=0`, restart the API (settings are loaded at startup — a running server keeps the old mock config until restarted), and confirm via `GET /healthz`, which reports the active provider.
 
-Everything the team needs to continue coding — module boundaries, database schema, API contracts, prompts, retrieval strategy, evaluation protocol and report outline — is specified in `docs/`.
+All live providers speak the same OpenAI-compatible chat-completions protocol; FastAPI sends normalized images server-side and validates every reply against a Pydantic schema. The model never outputs calories or grams — nutrition arithmetic stays in Python.
 
-## One-paragraph summary
+| `VLM_PROVIDER` | Vision model | Key env var | Cost / limits |
+|---|---|---|---|
+| `gemini` (currently active) | `gemini-3.5-flash-lite` (set in `.env`; note `gemini-2.5-flash`, the code default, is retired for new users) | `GEMINI_API_KEY` | Free tier in Google AI Studio |
+| `opencode` | `hy4-flash-free`, fallback `mimo-v2.6-flash-free` | `OPENCODE_API_KEY` | Free, but a **daily request limit** shared across the workspace (app + API). Returns `429 FreeUsageLimitError` once exhausted; resets at midnight UTC. [Limits](https://opencode.ai/docs/console/go/#usage-limits) |
+| `openai` | `gpt-4.1-mini` | `OPENAI_API_KEY` | **Paid only** — OpenAI offers no free API chat/vision model (≈ $0.001–0.003 per analysis); requires billing enabled |
+| `groq` | `meta-llama/llama-4-scout-17b-16e-instruct` | `GROQ_API_KEY` | Free tier available (check console limits) |
 
-A photo of a mixed Indian meal is not one food. Existing calorie apps force you to pick "biryani" and guess a quantity, which is where most of the error comes from. This system **decomposes the plate into its individual components**, estimates each component's mass using scale references in the image, retrieves per-100 g nutrient values from a curated Indian + USDA knowledge base using hybrid RAG, and computes the meal totals with deterministic arithmetic rather than letting a language model invent numbers. Every component carries a **calibrated confidence score**; when a component is uncertain, the system asks the user exactly one targeted question instead of silently guessing. The output is an interpretable report: components, masses with ranges, calories, macronutrients, provenance for every number, and a confidence badge.
+Example `.env` for live Gemini:
 
-## Design decisions locked in this phase
-
-| Decision | Choice | Rationale |
-|---|---|---|
-| Multimodal model | Pluggable provider; **Gemini 2.5 Flash** as the reference implementation | Strong vision + native JSON schema output; free tier is workable for a student project |
-| Current provider | **Mock provider** (`MOCK_MODE=1`) | Team has no API key yet; the whole pipeline must run end-to-end offline |
-| Nutrition knowledge base | **IFCT 2017 (Indian) primary + USDA FoodData Central fallback** | Demo meals are Indian; USDA covers everything the IFCT does not |
-| Vector store | **ChromaDB** (persistent, local) | Zero-ops, file-based, easy to demo on a laptop |
-| Embeddings | `BAAI/bge-small-en-v1.5` (384-d) | Good quality/size for a food corpus on CPU |
-| Retrieval | **Hybrid BM25 + dense, RRF fusion, cross-encoder rerank** | Food names are proper nouns — pure dense retrieval misses exact names |
-| Orchestration | **LangGraph** state machine, 7 agents | Satisfies the multi-agent requirement without hiding control flow |
-| Backend | FastAPI + SQLite (Postgres-compatible schema) | Thin API layer so the Streamlit UI and the evaluation harness share one path |
-| Frontend | Streamlit | Fastest route to a credible demo; team already has Python skills |
-| Nutrition arithmetic | **Pure Python, no LLM** | Non-negotiable: numbers must be traceable to a database row |
-
-## Document index
-
-| # | Document | What it answers |
-|---|---|---|
-| 01 | [System Architecture](docs/01-architecture.md) | What are the layers, how does data flow, what is "adaptive" |
-| 02 | [Module Design](docs/02-modules.md) | What does each module do, its interface, its failure modes |
-| 03 | [Knowledge Base and RAG](docs/03-knowledge-base-and-rag.md) | Where nutrition data comes from and how it is retrieved |
-| 04 | [Data Model](docs/04-data-model.md) | DDL for every table, vector collections, artifact storage |
-| 05 | [API Contracts](docs/05-api-contracts.md) | Endpoints, Pydantic models, example payloads |
-| 06 | [Confidence and Clarification](docs/06-confidence-and-clarification.md) | How confidence is computed, calibrated and acted upon |
-| 07 | [Prompt Specifications](docs/07-prompts.md) | Verbatim prompts and JSON schemas for every agent |
-| 08 | [Evaluation Plan](docs/08-evaluation.md) | Datasets, metrics, baselines, ablations, acceptance targets |
-| 09 | [Engineering Plan](docs/09-engineering-plan.md) | Repo layout, stack, milestones, risks, ethics, demo script |
-| 10 | [Project Report Skeleton](docs/report/00-report-skeleton.md) | Chapter-by-chapter outline of the final report |
-| 11 | [Software Requirements Specification](docs/11-software-requirements-specification.md) | Functional and non-functional requirements, priorities, verification, and scope |
-| 12 | [Presentation Specification](docs/report/05-presentation-spec.md) | Department-mandated slide list, formatting rules, and slide-to-source map for the final deck |
-
-## Repository state
-
-```
-final_year_project/
-├── README.md          ← you are here
-└── docs/              ← architecture and design (this phase)
+```ini
+MOCK_MODE=0
+VLM_PROVIDER=gemini
+VLM_MODEL=gemini-3.5-flash-lite
+GEMINI_API_KEY=<your key>
 ```
 
-The target code layout is in [docs/09-engineering-plan.md](docs/09-engineering-plan.md#2-repository-layout).
+Status when this was last verified (Dec 2026): Gemini verified end-to-end through the app's provider (real photo → schema-validated components); an OpenCode key is stored locally but its free daily quota was already exhausted by OpenCode app usage that day, so OpenCode is not currently serving inferences.
 
-## Next step
+With the default `MOCK_MODE=1`, the pipeline returns reproducible demo fixtures based on the photo hash and needs **no key and no network** — that is the offline demo/test path. Mock output demonstrates the workflow; live mode analyses the actual photo.
 
-Implementation starts with **Phase 2 — walking skeleton**: mock provider + seeded IFCT subset + the six-node LangGraph + Streamlit single-image flow, so the pipeline is observable end-to-end before any model accuracy work begins.
-# project
+Security: keep keys server-side in `.env` or your deployment's secret settings. Never commit `.env`, paste keys into chat/issues/PRs, or share them — if a key is exposed, rotate it in the provider dashboard and replace it in `.env`.
+
+## Build and deploy
+
+Use Python 3.11 or 3.12 and Node.js 22. Run the commands in your deployment environment.
+
+1. Install the backend with `python -m pip install -r requirements.txt`. Start FastAPI with `python -m uvicorn app.api.main:app`. Bind it to the private service address and set the port for your platform.
+2. Run `npm ci` and `npm run build` for the frontend. Set `MEAL_API_URL` to the private FastAPI service URL and start Express with `npm start`.
+3. Keep `SQLITE_PATH` and `ARTIFACTS_DIR` on the same persistent volume across deploys. Open the Express URL for the UI or FastAPI's `/docs` for the endpoint reference.
+
+FastAPI initializes the bundled knowledge base on startup. The default runtime is suitable for a single application instance. Keep the API behind private access for a team deployment, since report links grant access to saved results.
+
+## Methodology
+
+Wang et al. evaluated ingredient recognition separately from nutrient estimation and found that an additional view helped recover missed ingredients. This app accepts one photo and verifies selected crops from that photo on complex plates. It computes nutrition in Python from the matched food records and the estimated portions. The report identifies uncalibrated estimates until the team collects weighed meals for validation. [Wang et al. (2026)](https://www.sciencedirect.com/science/article/pii/S266592712600105X)
+
+The included knowledge base is a curated subset. A missed or unmatched component contributes no nutrient value and appears in the report as unaccounted. The scope of the weighed-meal evaluation and calibration is in the evaluation plan. [Knowledge base](docs/03-knowledge-base-and-rag.md) · [Evaluation plan](docs/08-evaluation.md)
+
+When the weighed labels are ready, `python -m app.eval.run --endpoint <analysis-api-url>` measures component recognition, mass error, meal energy error, and confidence calibration against the test split. The evaluator requires a live-analysis API and an annotated dataset.
+
+## Verify the source
+
+```text
+python -m ruff check app tests
+python -m ruff format --check app tests
+python -m mypy app/core app/api
+python -m pytest tests/unit tests/integration -q
+python -m app.rag.validate_kb
+npm run build
+```
+
+[Architecture](ARCHITECTURE.md) · [API contract](docs/05-api-contracts.md) · [Engineering plan](docs/09-engineering-plan.md) · [Presentation specification](docs/report/05-presentation-spec.md)
