@@ -1,0 +1,11 @@
+{
+  "authors": ["The Invincibles"],
+  "date": "2026-12-10",
+  "change": "First diet-plan prompt. The model selects database food_ids and masses only; Python validates every id and computes nutrients.",
+  "references": ["docs/03-knowledge-base-and-rag.md", "docs/06-confidence-and-clarification.md"],
+  "evaluation": {
+    "fixture_suite": "tests/unit/test_recommend.py",
+    "json_validity_rate": null,
+    "note": "Plan validation is unit-tested; measured diet quality needs the weighed-meal dataset and is not claimed here."
+  }
+}

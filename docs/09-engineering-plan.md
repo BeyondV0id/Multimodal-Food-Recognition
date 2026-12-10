@@ -7,11 +7,11 @@
 | Layer | Choice | Version pinning | Why |
 |---|---|---|---|
 | Language | Python | 3.11 or 3.12 | best ecosystem support; avoid 3.13 until torch is stable |
-| UI | Streamlit | `>=1.36,<2` | fastest credible demo, no frontend work |
+| UI | React + shadcn/ui and AI SDK components | Node.js 22, see `package-lock.json` | Express serves the interface and proxies FastAPI |
 | API | FastAPI + Uvicorn | `>=0.111` | typed contracts, auto OpenAPI docs |
 | Validation | Pydantic v2 | `>=2.7` | schema enforcement + JSON schema for VLM |
 | Orchestration | LangGraph | `>=0.2` | explicit state machine, checkpointing |
-| VLM | `google-genai` (reference), `groq`, `ollama` | latest | provider abstraction makes this swappable |
+| VLM | OpenCode Console via HTTPS | Hy4 Flash Free | Server-side vision calls for live analysis |
 | Embeddings | sentence-transformers `BAAI/bge-small-en-v1.5` | `>=3.0` | CPU-friendly |
 | Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` | same | CPU, ~20 ms/pair |
 | Vector DB | chromadb | `>=0.5` | persistent, metadata filters |
@@ -37,6 +37,8 @@ final_year_project/
 ├── requirements.txt
 ├── .env.example
 ├── Makefile
+├── frontend/                      ← React, shadcn/ui and AI SDK components
+├── server.mjs                     ← Express static service and API proxy
 │
 ├── app/
 │   ├── __init__.py
@@ -46,8 +48,7 @@ final_year_project/
 │   ├── providers/
 │   │   ├── base.py               # VisionProvider protocol + CallMeta
 │   │   ├── mock.py               # deterministic fixtures provider
-│   │   ├── gemini.py
-│   │   ├── groq.py               # optional
+│   │   ├── opencode.py           # hosted vision provider
 │   │   └── __init__.py           # registry
 │   │
 │   ├── prompts/
@@ -89,10 +90,6 @@ final_year_project/
 │   │   ├── routes.py
 │   │   └── errors.py             # problem+json
 │   │
-│   ├── ui/
-│   │   ├── streamlit_app.py
-│   │   └── components/*.py       # cards, badges, clarifier form, macros
-│   │
 │   └── eval/
 │       ├── run.py
 │       ├── metrics.py
@@ -130,11 +127,10 @@ MOCK_MODE=1                     # 1 = no network, deterministic
 APP_ENV=dev                     # dev | demo | eval
 
 # ── provider ────────────────────────────────────────────
-VLM_PROVIDER=mock               # mock | gemini | groq | ollama
-GEMINI_API_KEY=
-GROQ_API_KEY=
-OLLAMA_HOST=http://localhost:11434
-VLM_MODEL=gemini-2.5-flash
+VLM_PROVIDER=opencode           # live provider when MOCK_MODE=0
+VLM_MODEL=hy4-flash-free
+OPENCODE_API_KEY=
+OPENCODE_TIMEOUT_S=45
 
 # ── knowledge base ──────────────────────────────────────
 KB_VERSION=2026.11.1
@@ -168,12 +164,12 @@ EVAL_SEED=7
 | 1 | Freeze design, set up repo, CI, lint | `docs/` merged, `make check` green | Harsha (infra) |
 | 2 | KB v0.1: 25 foods + 6 composites + aliases + densities | `data/kb/…/foods.parquet`, seeded DB | Abhigna (data) |
 | 3 | Retrieval working end-to-end, retrieval eval table | `app/rag/*`, Recall@k numbers | Abhigna + Sranay |
-| 4 | Mock provider + intake + perception + Streamlit upload loop | image in → component list out | Harsha |
+| 4 | Mock provider + intake + perception + React upload flow | image in → component list out | Harsha |
 | 5 | Portion estimator + nutrition calculator + unit tests | grams + kcal per component | Sranay |
 | 6 | **Walking skeleton complete** (mock, T0 only) | full report rendered from mock data | all |
 | 7 | LangGraph agents, critic, confidence fusion | graph + state + tests | Prasanna |
 | 8 | Clarification loop + PATCH corrections + feedback table | two-round clarify UI | Prasanna |
-| 9 | Live provider integration (Gemini), T1/T2, cost logging | real VLM path behind flag | Harsha |
+| 9 | Live provider integration (OpenCode), T1/T2, cost logging | real VLM path behind flag | Harsha |
 | 10 | `gold_v1` capture + weighing session (150 images) | labels.json + scale sheet | all (one weekend) |
 | 11 | Full evaluation, baselines, ablations, calibration | result tables, reliability diagram | Prasanna + Abhigna |
 | 12 | Report, presentation, demo rehearsal, buffer | 60-page report, 15-min demo | all |
@@ -205,7 +201,7 @@ CI: GitHub Actions, Python 3.11, `MOCK_MODE=1`, no secrets required. A run must 
 
 | Risk | Probability | Impact | Mitigation |
 |---|---|---|---|
-| No VLM API key / quota exhausted | **High** (current state) | High | Mock provider is the default path; the entire demo runs offline. Gemini free tier is a bonus, not a dependency |
+| No VLM API key / quota exhausted | **High** (current state) | High | Mock provider is the default path; the entire demo runs offline. Live analysis uses the hosted OpenCode free model |
 | Portion estimation unacceptably inaccurate | Medium | High | Calibrate on the weighing session early (week 5), widen CIs honestly, lean on clarification; report real MAE rather than hiding it |
 | IFCT transcription errors | Medium | Medium | Dual transcription + diff + page-number provenance; start with 25 foods, not 528 |
 | Indian dish coverage gaps | High | Medium | Alias-heavy seeding + USDA fallback + `free_text` clarification |
@@ -221,7 +217,7 @@ CI: GitHub Actions, Python 3.11, `MOCK_MODE=1`, no secrets required. A run must 
 
 | Member | Primary | Secondary |
 |---|---|---|
-| Harsha | API, providers, Streamlit, infra/CI | intake, deployment, demo |
+| Harsha | API, providers, frontend, infra/CI | intake, deployment, demo |
 | Abhigna | Knowledge base, ingestion, retrieval, aliases | evaluation data |
 | Sranay | Portion estimator, nutrition calculator, unit tests | critic |
 | Prasanna | Orchestration, confidence, clarification, evaluation | report writing lead |

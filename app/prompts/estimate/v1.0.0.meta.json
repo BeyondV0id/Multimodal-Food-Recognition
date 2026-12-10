@@ -1,0 +1,12 @@
+{
+  "authors": ["The Invincibles"],
+  "date": "2026-12-09",
+  "change": "Direct per-ingredient weight/nutrient estimation following Wang et al. (2026) Task 2, with labeled (ground-truth) and unlabeled prompt conditions.",
+  "references": ["10.1016/j.crfs.2026.101405"],
+  "evaluation": {
+    "fixture_suite": "tests/unit/test_paper_metrics.py",
+    "component_f1": null,
+    "json_validity_rate": null,
+    "note": "Benchmark results pending labeled datasets (Nutrition5K subset + Indian gold_v1). A stubbed provider schema smoke test does not constitute a measured benchmark."
+  }
+}

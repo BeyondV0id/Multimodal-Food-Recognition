@@ -1,23 +1,74 @@
-"""Perception node: VLM decomposes image into components (no calories)."""
+"""Perception node (legacy dict-state adapter).
+
+Runs the real perception contract (``app.core.perception``) through a
+vision provider: ``state["provider"]`` if given, else the deterministic
+mock provider. Requires ``state["image_bytes"]`` or a readable
+``state["image_path"]`` — there is no fabricated fallback decomposition.
+"""
 
 from __future__ import annotations
 
-import hashlib
-import json
 from pathlib import Path
+from typing import Any
+
+from app.config import Settings
+from app.core.constants import MAX_PERCEPTION_TOKENS, PERCEPTION_TEMPERATURE
+from app.core.intake import prepare_image
+from app.core.perception import Decomposition, clean_components, label_key
+from app.prompts.registry import render_prompt
+from app.providers.mock import MockProvider
 
 
-def perceive(state, provider="mock"):
-    # Mock provider: deterministic decomposition keyed by image hash.
+def _image_bytes(state: dict[str, Any]) -> bytes:
+    data = state.get("image_bytes")
+    if isinstance(data, (bytes, bytearray)) and data:
+        return bytes(data)
     path = state.get("image_path")
-    data = b""
-    if path and Path(path).exists():
-        data = Path(path).read_bytes()
-    h = hashlib.sha256(data).hexdigest()[:8]
-    components = [
-        {"ord": 0, "label": "rice", "display_label": "Steamed rice",
-         "bbox_norm": (0.08, 0.22, 0.46, 0.78), "mass_g": None},
-        {"ord": 1, "label": "dal", "display_label": "Dal",
-         "bbox_norm": (0.5, 0.3, 0.85, 0.7), "mass_g": None},
-    ]
-    return {"components": components, "quality": 0.81}
+    if path and Path(path).is_file():
+        return Path(path).read_bytes()
+    raise ValueError(
+        "perceive requires state['image_bytes'] or a readable state['image_path']"
+    )
+
+
+def perceive(
+    state: dict[str, Any], provider: Any = None
+) -> dict[str, Any]:
+    """Decompose one image into components (no nutrients — see estimate node)."""
+    prepared = prepare_image(_image_bytes(state), state.get("settings") or Settings())
+    vision_provider = provider or state.get("provider") or MockProvider(prepared.sha256)
+    if isinstance(vision_provider, str):
+        if vision_provider != "mock":
+            raise ValueError("pass a provider object or 'mock' as the provider name")
+        vision_provider = MockProvider(prepared.sha256)
+    system, user = render_prompt("perception", context=str(state.get("context") or ""))
+    response = vision_provider.structured(
+        images=[prepared.data],
+        system=system,
+        user=user,
+        schema=Decomposition,
+        agent="perception",
+        temperature=PERCEPTION_TEMPERATURE,
+        max_output_tokens=MAX_PERCEPTION_TOKENS,
+    )
+    foods, anchors = clean_components(response)
+    components = []
+    for ordinal, food in enumerate(foods):
+        component = food.model_dump()
+        component.update(
+            {
+                "ord": ordinal,
+                "display_label": food.label.replace("_", " ").title(),
+                "label_key": label_key(food.label),
+                "mass_g": None,
+            }
+        )
+        components.append(component)
+    return {
+        "components": components,
+        "anchors": [anchor.model_dump() for anchor in anchors],
+        "scene_complexity": response.scene_complexity,
+        "quality": prepared.info.quality,
+        "quality_flags": list(prepared.info.quality_flags),
+        "image_sha256": prepared.sha256,
+    }

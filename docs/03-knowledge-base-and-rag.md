@@ -2,6 +2,8 @@
 
 > The report claim we need to defend: *"every calorie displayed is traceable to a specific row in a published composition table."* This document is the mechanism behind that claim.
 
+The bundled implementation uses state-filtered exact aliases, BM25, character n-gram similarity, and reciprocal rank fusion against separate food and dish collections. It can build the two persistent Chroma collections using `python -m app.rag.build_index`. BGE embeddings and the trained cross-encoder below describe the planned retrieval experiment. The bundled portion parameters are priors pending weighed calibration.
+
 ---
 
 ## 1. Corpus composition

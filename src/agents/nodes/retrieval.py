@@ -1,20 +1,43 @@
-"""Retrieval node: match components to KB (state-filtered)."""
+"""Retrieval node (legacy dict-state adapter).
+
+Matches each component against the real knowledge base via
+``app.rag.retriever.KnowledgeBase.match`` (state-filtered, accept >= 0.55).
+Requires a SQLite connection in ``state["conn"]`` (or the ``conn``
+argument); there is deliberately no built-in demo KB anymore.
+"""
 
 from __future__ import annotations
 
-# Minimal in-memory KB for offline demo.
-KB = {
-    "rice": {"food_id": 1, "name": "Rice, cooked", "source": "IFCT2017", "source_ref": "13-026",
-             "physical_state": "cooked", "per_100g": {"kcal": 130.0, "protein_g": 2.7, "carb_g": 28.2, "fat_g": 0.3, "fibre_g": 0.4}},
-    "dal": {"food_id": 2, "name": "Dal, cooked", "source": "IFCT2017", "source_ref": "04-010",
-            "physical_state": "cooked", "per_100g": {"kcal": 116.0, "protein_g": 7.0, "carb_g": 17.0, "fat_g": 3.0, "fibre_g": 4.0}},
-}
+import sqlite3
+from typing import Any
+
+from app.rag.retriever import KnowledgeBase
 
 
-def retrieve(state):
-    matches = {}
-    for c in state.get("components", []):
-        rec = KB.get(c["label"])
-        if rec:
-            matches[str(c["ord"])] = rec
+def retrieve(state: dict[str, Any], conn: sqlite3.Connection | None = None) -> dict[str, Any]:
+    connection = conn or state.get("conn")
+    if connection is None:
+        raise ValueError("retrieve requires a KB connection: state['conn'] or conn=...")
+    kb = KnowledgeBase(connection)
+    matches: dict[str, Any] = {}
+    for component in state.get("components", []):
+        hit = kb.match(
+            str(component["label"]),
+            str(component.get("physical_state") or "cooked"),
+            is_composite=bool(component.get("is_composite", False)),
+        )
+        if hit is None:
+            continue
+        food = hit.food
+        matches[str(component["ord"])] = {
+            "food_id": food.ref.food_id,
+            "name": food.ref.name,
+            "source": food.ref.source,
+            "source_ref": food.ref.source_ref,
+            "physical_state": food.ref.physical_state,
+            "is_composite": food.ref.is_composite,
+            "per_100g": dict(food.per_100g),
+            "score": hit.score,
+            "match_type": hit.match_type,
+        }
     return {"matches": matches}

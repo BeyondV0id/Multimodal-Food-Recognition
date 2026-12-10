@@ -50,7 +50,7 @@ Nutrition from a photo is `identity × mass` summed over `N` components. Existin
 flowchart LR
     U["User<br/>photo + optional context"]
     S["Adaptive Food Recognition<br/>& Nutritional Estimation"]
-    V["Multimodal LLM<br/>(Gemini 2.5 Flash / mock)"]
+    V["Vision provider<br/>(OpenCode Hy4 Flash / mock)"]
     F["USDA FoodData Central API<br/>(cache miss only)"]
     K["Local KB<br/>IFCT 2017 + USDA snapshot<br/>+ Chroma index"]
 
@@ -77,7 +77,7 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph FE["Presentation"]
-        UI["Streamlit"]
+        UI["React + shadcn/ui<br/>served by Express"]
     end
     subgraph BE["Application"]
         API["FastAPI /v1"]
@@ -131,7 +131,7 @@ flowchart TB
 sequenceDiagram
     autonumber
     participant U as User
-    participant UI as Streamlit
+    participant UI as React / Express
     participant A as FastAPI
     participant O as Graph
     participant V as VLM
@@ -215,9 +215,9 @@ The system relies on a **dual-index retrieval** strategy that matches the two gr
 
 - **Language:** Python 3.11 / 3.12
 - **Backend:** FastAPI, Uvicorn
-- **Frontend:** Streamlit
+- **Frontend:** React + shadcn/ui and shadcn.io AI SDK components, served by Express
 - **AI Orchestration:** LangGraph
-- **Vision Models:** Gemini 2.5 Flash (Groq and Ollama optional)
+- **Vision provider:** OpenCode Console Hy4 Flash Free for live analysis, with deterministic mock fixtures for offline verification
 - **Embeddings:** BAAI/bge-small-en-v1.5
 - **Reranking:** ms-marco-MiniLM-L-6-v2
 - **Vector Database:** ChromaDB

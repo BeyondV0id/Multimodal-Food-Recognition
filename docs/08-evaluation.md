@@ -89,6 +89,8 @@
 | Splits | 60 / 20 / 20 by **meal**, not by image — otherwise the same plate leaks across splits |
 | Storage | `data/gold_v1/images/…`, `data/gold_v1/labels.json` |
 
+The API evaluator reads a JSON array of meal records. Each record has `image` relative to `images/`, `split`, `components`, and optional `kcal`. Each component has `label`, `mass_g`, and optional `canonical_food`. Run `python -m app.eval.run --endpoint <analysis-api-url> --split test --output results/full-test.json` after collecting the weighed labels. The evaluator reports exact-label component F1, matched-component mass MAE, meal energy MAE, and component ECE. It records failed uploads and the denominators for each error metric.
+
 The weighing session is also the calibration data for `portion_model` densities and heap factors — one afternoon of work that powers both M5 and the evaluation.
 
 ### 3.2 External datasets (secondary, for breadth and for RQ1 comparisons)

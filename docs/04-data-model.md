@@ -140,6 +140,7 @@ CREATE TABLE portion_model (
 ```sql
 CREATE TABLE analysis (
     id                TEXT PRIMARY KEY,          -- uuid4 hex
+    user_id           TEXT,                      -- account id (NULL for a guest report)
     created_at        TEXT NOT NULL,
     updated_at        TEXT NOT NULL,
     status            TEXT NOT NULL,             -- received|running|needs_clarification|complete|partial|failed|rejected
@@ -163,6 +164,7 @@ CREATE TABLE analysis (
 );
 CREATE INDEX idx_analysis_created ON analysis(created_at DESC);
 CREATE INDEX idx_analysis_status  ON analysis(status);
+CREATE INDEX idx_analysis_user    ON analysis(user_id, created_at DESC);
 
 CREATE TABLE analysis_component (
     id                INTEGER PRIMARY KEY,
@@ -252,6 +254,23 @@ CREATE TABLE calibration_model (
     is_active   INTEGER NOT NULL DEFAULT 0
 );
 ```
+
+### Account tables (separate database)
+
+Accounts do not live in `data/app.db`. `app/db/models.py` defines them with SQLAlchemy so
+the same models run on PostgreSQL (Docker) and SQLite (tests/offline). They are created by
+`UserDatabase.init()`, not by the DDL above.
+
+| Table | Purpose |
+|---|---|
+| `users` | email, Argon2 hash, display name, role, active flag, `token_version` |
+| `profiles` | body inputs, diet pattern, allergies/dislikes, timezone, target snapshot |
+| `meal_logs` | mirror of an owned analysis (`unique(user_id, analysis_id)`), per-meal totals |
+| `recommendations` | one stored plan with provider, model, prompt version and validation |
+
+`analysis.user_id` is the join key. `NULL` means a guest report, which stays visible only
+by link and only while `ALLOW_GUEST` is set. The full contract is in
+[14 - Accounts, scores and diet plans](14-accounts-and-scoring.md).
 
 ---
 

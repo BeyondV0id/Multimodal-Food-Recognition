@@ -1,0 +1,11 @@
+{
+  "authors": ["The Invincibles"],
+  "date": "2026-12-10",
+  "change": "The model returns meal names and candidate food IDs. Python sizes portions and computes nutrients.",
+  "references": ["docs/14-accounts-and-scoring.md"],
+  "evaluation": {
+    "fixture_suite": "tests/unit/test_recommend.py",
+    "json_validity_rate": null,
+    "note": "The fixtures cover schema rejection, candidate validation, and Python nutrition arithmetic. Live model validity has not been measured."
+  }
+}

@@ -56,14 +56,14 @@ The title's *adaptive* is realised on three independent axes. Each is a testable
 flowchart LR
     User["👤 User<br/>(student, dietician,<br/>demo judge)"]
     Sys["🍽️ Adaptive Food<br/>Recognition &<br/>Nutritional Estimation"]
-    Gemini["☁️ Multimodal LLM<br/>(Gemini 2.5 Flash /<br/>mock provider)"]
+    VLM["Vision provider<br/>(OpenCode Hy4 Flash / mock)"]
     USDA["☁️ USDA FoodData<br/>Central API"]
     LocalKB["🗄️ Local Knowledge Base<br/>IFCT 2017 + USDA snapshot<br/>+ Chroma index"]
 
     User -->|"meal photo + optional<br/>context"| Sys
     Sys -->|"report: components,<br/>masses, kcal, macros,<br/>confidence"| User
-    Sys -->|"image + JSON schema"| Gemini
-    Gemini -->|"structured JSON"| Sys
+    Sys -->|"image + JSON schema"| VLM
+    VLM -->|"structured JSON"| Sys
     Sys -->|"cache miss only"| USDA
     USDA -->|"per-100 g nutrients"| Sys
     Sys <-->|"hybrid retrieval"| LocalKB
@@ -74,7 +74,7 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph FE["Presentation"]
-        UI["Streamlit App<br/>upload · report · clarify · correct"]
+        UI["React + shadcn/ui via Express<br/>upload · report · clarify · correct"]
     end
 
     subgraph BE["Application"]
@@ -119,7 +119,7 @@ flowchart TB
 
 ## 7. Adaptive routing tiers
 
-The router runs **before** any expensive call, using image statistics plus a single cheap classification prompt (skippable if the VLM call is cheap enough — with Gemini Flash we merge routing into the main call and use its `scene_complexity` field).
+The router combines image quality with the first decomposition’s component count and `scene_complexity` to choose the remaining verification work.
 
 | Tier | Trigger | Pipeline executed | VLM calls | Target latency | Target cost |
 |---|---|---|---|---|---|
@@ -147,7 +147,7 @@ tier = T0 if q >= .75 and count <= 1
 sequenceDiagram
     autonumber
     participant U as User
-    participant UI as Streamlit
+    participant UI as React / Express
     participant API as FastAPI
     participant O as Orchestrator
     participant V as VLM

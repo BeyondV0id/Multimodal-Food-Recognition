@@ -1,0 +1,10 @@
+{
+  "authors": ["The Invincibles"],
+  "date": "2026-12-10",
+  "change": "Classifies meal follow-up questions into report fields. The API computes the reply from the saved report.",
+  "references": ["docs/05-api-contracts.md"],
+  "evaluation": {
+    "fixture_suite": "tests/integration/test_analysis_api.py",
+    "json_validity_rate": null
+  }
+}

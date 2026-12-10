@@ -21,6 +21,8 @@ Every module below is a Python package under `app/core/` with a **pure function 
 | M10 | Report assembler | `app/core/report.py` | Response object, provenance, disclaimers, rendering payload | no |
 | M11 | Persistence & telemetry | `app/core/store.py` | SQLite access, artifact paths, per-call token/latency log | no |
 | M12 | Evaluation harness | `app/eval/` | Batch runs, metric computation, ablation tables | no |
+| M13 | Accounts, scores & plans | `app/auth/`, `app/db/`, `app/core/scoring.py`, `app/core/recommend.py` | Local JWT auth, profile targets, meal log, daily/weekly score, validated plan | plan draft only |
+| M14 | Meal chat | `app/core/meal_chat.py`, `app/agents/meal_chat.py` | Resolve a follow-up to a food and nutrient, then answer from the saved report | field selection only |
 
 ---
 

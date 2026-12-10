@@ -1,54 +1,90 @@
-"""LangGraph wiring with a plain-Python fallback (no langgraph required)."""
+"""Legacy dict-state adapter over the typed ``app`` pipeline.
+
+The original scaffold exposed ``run_pipeline(state: dict) -> dict`` whose
+nodes fabricated demo data (fixed masses, fixed confidences, a two-item
+KB). That behavior is gone: this adapter builds real inputs (prepared
+images, settings, seeded SQLite connection when the caller does not supply
+one) and delegates to ``app.agents.graph.analyze`` — the same code path the
+FastAPI app uses — then projects the typed ``AnalysisResponse`` back onto
+the legacy dict keys. Required state keys: ``image_bytes`` (or
+``images_bytes`` list) or ``image_path`` (or ``image_paths`` list).
+Optional: ``context``, ``settings``, ``conn``, ``analysis_id``,
+``ground_truth_labels`` (eval labeled condition), ``fresh`` is ignored
+(no cache in this in-process adapter).
+"""
 
 from __future__ import annotations
 
-try:
-    import langgraph  # noqa: F401
-    _HAS_LG = True
-except Exception:  # pragma: no cover
-    _HAS_LG = False
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
 
 
-def run_pipeline(state: dict) -> dict:
-    """Run the agent sequence. Plain-Python fallback of the LangGraph graph."""
-    from src.agents.nodes.router import route
-    from src.agents.nodes.perception import perceive
-    from src.agents.nodes.retrieval import retrieve
-    from src.agents.nodes.portion import estimate_portions
-    from src.agents.nodes.calculator import calculate
-    from src.agents.nodes.critic import critique
-    from src.agents.nodes.clarifier import clarify
+def _view_bytes(state: dict[str, Any]) -> list[bytes]:
+    views = state.get("images_bytes") or state.get("image_bytes_list")
+    if views:
+        return [bytes(v) for v in views]
+    single = state.get("image_bytes")
+    if isinstance(single, (bytes, bytearray)) and single:
+        return [bytes(single)]
+    paths = state.get("image_paths") or ([state["image_path"]] if state.get("image_path") else [])
+    data = [Path(p).read_bytes() for p in paths if Path(p).is_file()]
+    if data:
+        return data
+    raise ValueError(
+        "run_pipeline requires state['image_bytes'], state['images_bytes'], "
+        "or readable state['image_path(s)']"
+    )
 
-    state = {**state, **perceive(state)}
-    state = {**state, **route(state)}
-    state = {**state, **retrieve(state)}
-    state = {**state, **estimate_portions(state)}
-    state = {**state, **calculate(state)}
-    state = {**state, **critique(state)}
 
-    for c in state.get("components", []):
-        m = (state.get("matches") or {}).get(str(c["ord"]))
-        if m:
-            c["food"] = {"food_id": m["food_id"], "name": m["name"], "source": m["source"],
-                         "source_ref": m["source_ref"], "physical_state": m["physical_state"],
-                         "is_composite": False}
-            c["match_type"] = "alias"
-            c["confidence"] = 0.86
-        else:
-            c["food"] = None
-            c["match_type"] = "none"
-            c["confidence"] = 0.3
-        c["display_label"] = c.get("display_label", c["label"].title())
-        c["confidence_band"] = "high" if c["confidence"] >= 0.8 else ("medium" if c["confidence"] >= 0.5 else "low")
-        c.setdefault("flags", [])
-        c.setdefault("bbox_norm", (0, 0, 1, 1))
+def run_pipeline(state: dict[str, Any]) -> dict[str, Any]:
+    """Run the typed app pipeline and project the report onto legacy keys."""
+    from app.agents.graph import analyze
+    from app.config import Settings
+    from app.core.intake import prepare_image
+    from app.db.connection import connect
+    from app.db.schema import init_db
+    from app.db.seed import seed
 
-    conf = (sum(c.get("confidence", 0) for c in state.get("components", [])) /
-            max(len(state.get("components", [])), 1))
-    state["confidence"] = conf
-    if conf < 0.55 and state.get("round", 0) < 2:
-        state = {**state, **clarify(state)}
-        state["status"] = "needs_clarification"
-    else:
-        state["status"] = "complete"
-    return state
+    settings = state.get("settings") or Settings()
+    prepared = [prepare_image(data, settings) for data in _view_bytes(state)]
+    owned_conn = None
+    conn = state.get("conn")
+    if conn is None:
+        owned_conn = connect(settings.sqlite_path)
+        init_db(owned_conn)
+        seed(owned_conn)
+        conn = owned_conn
+    try:
+        result = analyze(
+            str(state.get("analysis_id") or uuid4().hex),
+            prepared[0],
+            state.get("context"),
+            settings,
+            conn,
+            images=prepared,
+            ground_truth_labels=state.get("ground_truth_labels"),
+        )
+    finally:
+        if owned_conn is not None:
+            owned_conn.close()
+
+    report = result.report
+    projected = report.model_dump(mode="json")
+    components = []
+    for component in projected["components"]:
+        flat = dict(component)
+        flat.update(component.get("nutrients") or {})
+        components.append(flat)
+    return {
+        "status": report.status.value,
+        "tier": report.tier.value,
+        "components": components,
+        "questions": projected["questions"],
+        "confidence": report.meal.confidence,
+        "meal_totals": projected["meal"]["totals"],
+        "provenance": projected["provenance"],
+        "limitations": projected["limitations"],
+        "report": projected,
+        "state": result.state,
+    }

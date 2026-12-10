@@ -1,6 +1,6 @@
 # 05 — API Contracts
 
-The API is the **only** boundary the UI and the evaluation harness are allowed to use. If Streamlit computes a number that the API did not return, that is a bug.
+The API is the **only** boundary the UI and the evaluation harness are allowed to use. The Express-served React frontend displays values from the API.
 
 Base URL: `http://localhost:8000` · Content type: `application/json` (except uploads, `multipart/form-data`) · Versioning: path prefix `/v1`.
 
@@ -12,11 +12,25 @@ Base URL: `http://localhost:8000` · Content type: `application/json` (except up
 |---|---|---|---|
 | `POST` | `/v1/analyses` | Upload a meal photo and run the pipeline | 3–25 s |
 | `GET` | `/v1/analyses/{id}` | Fetch a stored report (replay, refresh-safe) | < 100 ms |
+| `POST` | `/v1/analyses/{id}/chat` | Ask a follow-up question about a report | Provider-dependent |
+| `POST` | `/v1/chat` | Chat without a meal report or attachment | Provider-dependent |
 | `POST` | `/v1/analyses/{id}/clarify` | Submit answers, resume the graph | 2–10 s |
 | `PATCH` | `/v1/analyses/{id}/components/{ord}` | Correct identity or mass, recompute | < 500 ms |
 | `POST` | `/v1/analyses/{id}/components` | Add a missed component | < 500 ms |
 | `DELETE` | `/v1/analyses/{id}` | Delete analysis + artifacts (privacy) | < 200 ms |
 | `GET` | `/v1/foods/search` | Search the KB directly (typeahead, corrections) | < 150 ms |
+| `POST` | `/v1/auth/register` | Create a local account and session | < 500 ms |
+| `POST` | `/v1/auth/login` | Password sign-in | < 500 ms |
+| `POST` | `/v1/auth/logout` | Clear the session cookie | < 50 ms |
+| `GET` | `/v1/auth/session` | Current user and profile, or anonymous | < 100 ms |
+| `POST` | `/v1/auth/password` | Change password, revoke old tokens | < 500 ms |
+| `GET`/`PUT` | `/v1/account/profile` | Read or replace the profile; targets recomputed | < 100 ms |
+| `GET` | `/v1/account/meals` | Recent meal-log rows | < 100 ms |
+| `POST` | `/v1/account/meals/{id}` | Set meal type on a logged meal | < 100 ms |
+| `GET` | `/v1/scores/daily` | Totals, targets, components and score for one day | < 150 ms |
+| `GET` | `/v1/scores/weekly` | Seven days, average, adherence and streak | < 300 ms |
+| `POST` | `/v1/recommendations` | Generate and store one day of meals | 1-10 s |
+| `GET` | `/v1/recommendations/latest` | Last stored plan | < 100 ms |
 | `GET` | `/v1/meta` | Provider, kb_version, model, mock flag, limits | < 50 ms |
 | `GET` | `/healthz` | Liveness + dependency checks | < 50 ms |
 
@@ -245,7 +259,7 @@ class AnalysisResponse(BaseModel):
   ],
   "disclaimer": "Estimated nutritional values for informational purposes only. Not medical or dietary advice. Portions are approximated from a photograph and may differ from actual serving sizes.",
   "kb_version": "2026.11.1",
-  "model": "gemini-2.5-flash",
+  "model": "hy4-flash-free",
   "latency_ms": 7340
 }
 ```
@@ -288,7 +302,37 @@ Manual correction. Any subset of fields:
 
 ## 6. Other endpoints
 
-**`GET /v1/foods/search?q=paneer&state=cooked&limit=8`**
+### `POST /v1/analyses/{id}/chat`
+
+Send a question as `{"message":"Which food had the most calories?"}`. Include the
+previous reply's `focus` in a follow-up request to refer to its food or nutrient.
+The response contains `answer` as plain text and `focus` with `component_ords`
+and `metric`. The endpoint uses the same access checks as fetching the report.
+
+In live mode the model selects report fields from food labels and the question.
+Python formats the reply from the latest saved `AnalysisResponse`. Mock mode and
+provider failures use local question matching. Use the component editor to change
+the saved report.
+
+### `POST /v1/chat`
+
+Send `message` and an optional `history` of recent `{question, answer}` exchanges.
+The response contains a plain-text `answer`. Text-only chat uses the same guest
+and usage limits as meal chat.
+
+The chat composer sends text to this endpoint until its thread has a meal report.
+An attachment runs meal analysis and gives subsequent questions that report as
+context. The browser stores threads locally and saves the report ID for replay.
+
+**`POST /v1/analyses/{id}/components`** accepts `{ "food_id": 41, "mass_g": 120 }` or a `label` in place of the food ID. The response contains the updated analysis. The API logs the addition as feedback.
+
+**Accounts, scores and diet plans** — `/v1/auth/*`, `/v1/account/*`, `/v1/scores/*` and
+`/v1/recommendations*`. Sessions are an HttpOnly `meal_session` cookie (JWT) or a Bearer
+token. Analysis endpoints accept an optional session: a signed-in upload is owned by that
+user and mirrored into the meal log, and a report belonging to someone else returns `404`
+rather than `403`. The full contract is in [14 - Accounts, scores and diet plans](14-accounts-and-scoring.md).
+
+**`GET /v1/foods/search?q=paneer&state=raw&limit=8`**
 
 ```json
 {
@@ -311,12 +355,16 @@ Manual correction. Any subset of fields:
   "kb_version": "2026.11.1",
   "n_foods": 1024,
   "n_dishes": 42,
-  "prompt_version": "p1.2.0",
+  "prompt_version": "perception@v1.2.1",
   "features": { "clarification": true, "usda_live": false, "consistency_sampling": true }
 }
 ```
 
 **`GET /healthz`** — `200` with `{ "ok": true, "checks": { "db": "ok", "chroma": "ok", "provider": "mock", "usda_key": "absent" } }`; `503` if `db` or `chroma` fails.
+
+The current runtime checks the SQLite catalog and provider configuration. It reports Chroma as optional and does not make hosted model calls during a health check.
+
+**`DELETE /v1/analyses/{id}`** deletes the report, image, and associated SQLite rows. It returns `204`.
 
 ---
 
@@ -346,9 +394,14 @@ RFC 9457-style `application/problem+json`:
 | `SCHEMA_VIOLATION` | 502 | yes | model output unparseable after retry |
 | `PROVIDER_EXHAUSTED` | 503 | yes | quota/billing |
 | `KB_UNAVAILABLE` | 503 | yes | index missing |
-| `RATE_LIMITED` | 429 | yes | per-session limit (see §9) |
-| `NOT_FOUND` | 404 | no | unknown analysis id |
+| `RATE_LIMITED` | 429 | yes | per-client limit (see §9) |
+| `NOT_FOUND` | 404 | no | unknown analysis id or resource |
 | `STATE_CONFLICT` | 409 | no | e.g. clarify on a completed analysis |
+| `UNAUTHENTICATED` | 401 | no | missing, expired or revoked session |
+| `FORBIDDEN` | 403 | no | authenticated but not allowed (admin action, disabled account) |
+| `EMAIL_TAKEN` | 409 | no | registration email already exists |
+| `WEAK_PASSWORD` | 422 | no | password fails the local policy |
+| `ACCOUNT_DISABLED` | 403 | no | account deactivated |
 
 ---
 
@@ -356,8 +409,8 @@ RFC 9457-style `application/problem+json`:
 
 | Guarantee | Implementation |
 |---|---|
-| Idempotent upload by content | identical image bytes within 60 s returns the cached analysis unless `?fresh=1` |
-| Deterministic mock mode | same image hash → identical response, byte-for-byte, with `MOCK_MODE=1` |
+| Idempotent upload by content | Identical image bytes and analysis settings within 60 seconds return the stored analysis unless `?fresh=1`. |
+| Deterministic mock mode | The same image hash selects the same demo decomposition. Fresh analyses receive a new ID and timestamps. |
 | No partial JSON | responses always validate against `AnalysisResponse`; failures become `problem+json` |
 | Every component number is traceable | `provenance[]` contains a record for each non-null nutrient |
 | Nothing is recomputed client-side | UI only formats values from the response |
@@ -371,14 +424,14 @@ RFC 9457-style `application/problem+json`:
 |---|---|---|
 | Max upload | 10 MB | `MAX_UPLOAD_MB` |
 | Max image pixels after normalisation | 1024 long side | `MAX_IMAGE_SIDE` |
-| Analyses per session per hour | 60 | `RATE_LIMIT_HOURLY` |
+| Analyses per client per hour | 60 | `RATE_LIMIT_HOURLY` |
 | Clarification rounds | 2 | `MAX_CLARIFY_ROUNDS` |
 | Per-analysis compute budget | tier-driven | — |
 | Concurrency | 4 workers | `UVICORN_WORKERS` |
 
 ---
 
-## 10. Streamlit ↔ API mapping (so the UI has no logic)
+## 10. Frontend field mapping
 
 | UI element | Source field |
 |---|---|
@@ -392,4 +445,4 @@ RFC 9457-style `application/problem+json`:
 | "Edit" dialogs | `PATCH /components/{ord}` |
 | Methodology footer | `GET /v1/meta` |
 
-If a UI requirement cannot be served from these fields, **add a field to the response** — do not compute it in Streamlit.
+If a UI requirement cannot be served from these fields, **add a field to the response** — compute it in the API.

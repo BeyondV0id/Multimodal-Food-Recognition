@@ -1,0 +1,2915 @@
+[
+  {
+    "source": "USDA_FDC",
+    "source_ref": "167763",
+    "canonical_name": "reference_167763",
+    "display_name": "Tamarinds, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Tamarinds, raw",
+    "nutrients": {
+      "sugar_g": 38.8,
+      "fibre_g": 5.1,
+      "protein_g": 2.8,
+      "sodium_mg": 28.0,
+      "fat_g": 0.6,
+      "carb_g": 62.5,
+      "energy_kcal": 239.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "168409",
+    "canonical_name": "cucumber_raw",
+    "display_name": "Cucumber, raw",
+    "category": "vegetable",
+    "physical_state": "raw",
+    "aliases": [
+      "cucumber",
+      "sliced cucumber",
+      "raw cucumber",
+      "kheera"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Cucumber, with peel, raw",
+    "nutrients": {
+      "carb_g": 3.63,
+      "energy_kcal": 15.0,
+      "sugar_g": 1.67,
+      "sodium_mg": 2.0,
+      "fat_g": 0.11,
+      "fibre_g": 0.5,
+      "protein_g": 0.65
+    },
+    "measures": [
+      {
+        "label": "0.5 cup slices",
+        "weight_g": 52.0
+      },
+      {
+        "label": "1 cucumber (8-1/4\")",
+        "weight_g": 301.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "168462",
+    "canonical_name": "reference_168462",
+    "display_name": "Spinach, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spinach, raw",
+    "nutrients": {
+      "protein_g": 2.86,
+      "sodium_mg": 79.0,
+      "fibre_g": 2.2,
+      "sugar_g": 0.42,
+      "fat_g": 0.39,
+      "carb_g": 3.63,
+      "energy_kcal": 23.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "168463",
+    "canonical_name": "spinach_cooked",
+    "display_name": "Spinach, boiled",
+    "category": "vegetable",
+    "physical_state": "cooked",
+    "aliases": [
+      "spinach",
+      "cooked spinach",
+      "boiled spinach",
+      "palak"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spinach, cooked, boiled, drained, without salt",
+    "nutrients": {
+      "carb_g": 3.75,
+      "fat_g": 0.26,
+      "sugar_g": 0.43,
+      "protein_g": 2.97,
+      "fibre_g": 2.4,
+      "sodium_mg": 70.0,
+      "energy_kcal": 23.0
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 180.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "168576",
+    "canonical_name": "reference_168576",
+    "display_name": "Peppers, jalapeno, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Peppers, jalapeno, raw",
+    "nutrients": {
+      "fibre_g": 2.8,
+      "sodium_mg": 3.0,
+      "protein_g": 0.91,
+      "sugar_g": 4.12,
+      "fat_g": 0.37,
+      "carb_g": 6.5,
+      "energy_kcal": 29.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "168877",
+    "canonical_name": "reference_168877",
+    "display_name": "Rice, white, long-grain, regular, raw, enriched",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Rice, white, long-grain, regular, raw, enriched",
+    "nutrients": {
+      "fat_g": 0.66,
+      "carb_g": 79.95,
+      "energy_kcal": 365.0,
+      "protein_g": 7.13,
+      "fibre_g": 1.3,
+      "sodium_mg": 5.0,
+      "sugar_g": 0.12
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "168878",
+    "canonical_name": "reference_168878",
+    "display_name": "Rice, white, long-grain, regular, enriched, cooked",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Rice, white, long-grain, regular, enriched, cooked",
+    "nutrients": {
+      "sugar_g": 0.05,
+      "fibre_g": 0.4,
+      "sodium_mg": 1.0,
+      "protein_g": 2.69,
+      "fat_g": 0.28,
+      "carb_g": 28.17,
+      "energy_kcal": 130.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "168894",
+    "canonical_name": "reference_168894",
+    "display_name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Wheat flour, white, all-purpose, enriched, bleached",
+    "nutrients": {
+      "fibre_g": 2.7,
+      "sodium_mg": 2.0,
+      "protein_g": 10.33,
+      "fat_g": 0.98,
+      "carb_g": 76.31,
+      "energy_kcal": 364.0,
+      "sugar_g": 0.27
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169130",
+    "canonical_name": "reference_169130",
+    "display_name": "Plantains, yellow, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Plantains, yellow, raw",
+    "nutrients": {
+      "fibre_g": 1.7,
+      "sodium_mg": 4.0,
+      "protein_g": 1.3,
+      "sugar_g": 17.51,
+      "fat_g": 0.35,
+      "carb_g": 31.89,
+      "energy_kcal": 122.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169228",
+    "canonical_name": "reference_169228",
+    "display_name": "Eggplant, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Eggplant, raw",
+    "nutrients": {
+      "sugar_g": 3.53,
+      "fat_g": 0.18,
+      "carb_g": 5.88,
+      "energy_kcal": 25.0,
+      "fibre_g": 3.0,
+      "sodium_mg": 2.0,
+      "protein_g": 0.98
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169230",
+    "canonical_name": "reference_169230",
+    "display_name": "Garlic, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Garlic, raw",
+    "nutrients": {
+      "carb_g": 33.06,
+      "energy_kcal": 149.0,
+      "sugar_g": 1.0,
+      "fibre_g": 2.1,
+      "sodium_mg": 17.0,
+      "protein_g": 6.36,
+      "fat_g": 0.5
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169231",
+    "canonical_name": "reference_169231",
+    "display_name": "Ginger root, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Ginger root, raw",
+    "nutrients": {
+      "sugar_g": 1.7,
+      "fat_g": 0.75,
+      "sodium_mg": 13.0,
+      "protein_g": 1.82,
+      "carb_g": 17.77,
+      "energy_kcal": 80.0,
+      "fibre_g": 2.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169263",
+    "canonical_name": "reference_169263",
+    "display_name": "Okra, frozen, cooked, boiled, drained, without salt",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Okra, frozen, cooked, boiled, drained, without salt",
+    "nutrients": {
+      "sugar_g": 2.87,
+      "fat_g": 0.24,
+      "carb_g": 6.41,
+      "energy_kcal": 29.0,
+      "protein_g": 1.63,
+      "fibre_g": 2.1,
+      "sodium_mg": 3.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169379",
+    "canonical_name": "sour_cucumber_pickle",
+    "display_name": "Cucumber pickle, sour",
+    "category": "vegetable",
+    "physical_state": "raw",
+    "aliases": [
+      "cucumber pickle",
+      "sour cucumber pickle"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Pickles, cucumber, sour",
+    "nutrients": {
+      "protein_g": 0.33,
+      "fibre_g": 1.2,
+      "sodium_mg": 1208.0,
+      "fat_g": 0.2,
+      "carb_g": 2.26,
+      "energy_kcal": 11.0,
+      "sugar_g": 1.06
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 155.0
+      },
+      {
+        "label": "1 large (4\" long)",
+        "weight_g": 135.0
+      },
+      {
+        "label": "1 medium (3-3/4\" long)",
+        "weight_g": 65.0
+      },
+      {
+        "label": "1 slice",
+        "weight_g": 7.0
+      },
+      {
+        "label": "1 small",
+        "weight_g": 37.0
+      },
+      {
+        "label": "1 spear",
+        "weight_g": 30.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169655",
+    "canonical_name": "sugar",
+    "display_name": "Sugar, granulated",
+    "category": "other",
+    "physical_state": "raw",
+    "aliases": [
+      "sugar",
+      "granulated sugar",
+      "white sugar"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Sugars, granulated",
+    "nutrients": {
+      "protein_g": 0.0,
+      "sodium_mg": 1.0,
+      "fat_g": 0.0,
+      "energy_kcal": 387.0,
+      "sugar_g": 99.8,
+      "carb_g": 99.98,
+      "fibre_g": 0.0
+    },
+    "measures": [
+      {
+        "label": "1 serving packet",
+        "weight_g": 2.8
+      },
+      {
+        "label": "1 tsp",
+        "weight_g": 4.2
+      },
+      {
+        "label": "1 cup",
+        "weight_g": 200.0
+      },
+      {
+        "label": "1 serving 1 cube",
+        "weight_g": 2.3
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169704",
+    "canonical_name": "rice_brown_cooked",
+    "display_name": "Brown rice, cooked",
+    "category": "cereal",
+    "physical_state": "cooked",
+    "aliases": [
+      "brown rice",
+      "cooked brown rice",
+      "steamed brown rice"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "fibre_g": 1.6,
+      "sodium_mg": 4.0,
+      "protein_g": 2.74,
+      "fat_g": 0.97,
+      "carb_g": 25.58,
+      "energy_kcal": 123.0,
+      "sugar_g": 0.24
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 202.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169757",
+    "canonical_name": "rice_cooked",
+    "display_name": "White rice, cooked",
+    "category": "cereal",
+    "physical_state": "cooked",
+    "aliases": [
+      "rice",
+      "steamed rice",
+      "cooked rice",
+      "cooked white rice",
+      "white rice",
+      "annam",
+      "chawal",
+      "steamed white rice",
+      "boiled rice",
+      "basmati rice"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Rice, white, long-grain, regular, unenriched, cooked without salt",
+    "nutrients": {
+      "sugar_g": 0.05,
+      "fat_g": 0.28,
+      "carb_g": 28.17,
+      "energy_kcal": 130.0,
+      "protein_g": 2.69,
+      "fibre_g": 0.4,
+      "sodium_mg": 1.0
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 158.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169768",
+    "canonical_name": "reference_169768",
+    "display_name": "Potatoes, mashed, ready-to-eat",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Potatoes, mashed, ready-to-eat",
+    "nutrients": {
+      "fat_g": 5.01,
+      "carb_g": 13.29,
+      "energy_kcal": 106.0,
+      "sugar_g": 1.76,
+      "protein_g": 1.97,
+      "fibre_g": 1.9,
+      "sodium_mg": 298.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169986",
+    "canonical_name": "reference_169986",
+    "display_name": "Cauliflower, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Cauliflower, raw",
+    "nutrients": {
+      "carb_g": 4.97,
+      "energy_kcal": 25.0,
+      "protein_g": 1.92,
+      "fibre_g": 2.0,
+      "sugar_g": 1.91,
+      "sodium_mg": 30.0,
+      "fat_g": 0.28
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "169997",
+    "canonical_name": "reference_169997",
+    "display_name": "Coriander (cilantro) leaves, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Coriander (cilantro) leaves, raw",
+    "nutrients": {
+      "protein_g": 2.13,
+      "carb_g": 3.67,
+      "energy_kcal": 23.0,
+      "fibre_g": 2.8,
+      "sodium_mg": 46.0,
+      "fat_g": 0.52,
+      "sugar_g": 0.87
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170000",
+    "canonical_name": "reference_170000",
+    "display_name": "Onions, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Onions, raw",
+    "nutrients": {
+      "sugar_g": 4.24,
+      "fat_g": 0.1,
+      "carb_g": 9.34,
+      "energy_kcal": 40.0,
+      "protein_g": 1.1,
+      "fibre_g": 1.7,
+      "sodium_mg": 4.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170017",
+    "canonical_name": "reference_170017",
+    "display_name": "Peas, green, frozen, cooked, boiled, drained, without salt",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Peas, green, frozen, cooked, boiled, drained, without salt",
+    "nutrients": {
+      "carb_g": 14.26,
+      "protein_g": 5.15,
+      "fat_g": 0.27,
+      "fibre_g": 4.5,
+      "sugar_g": 4.4,
+      "sodium_mg": 72.0,
+      "energy_kcal": 78.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170026",
+    "canonical_name": "reference_170026",
+    "display_name": "Potatoes, flesh and skin, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Potatoes, flesh and skin, raw",
+    "nutrients": {
+      "fat_g": 0.09,
+      "energy_kcal": 77.0,
+      "sodium_mg": 6.0,
+      "protein_g": 2.05,
+      "fibre_g": 2.1,
+      "carb_g": 17.49,
+      "sugar_g": 0.82
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170093",
+    "canonical_name": "reference_170093",
+    "display_name": "Potatoes, baked, flesh and skin, without salt",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Potatoes, baked, flesh and skin, without salt",
+    "nutrients": {
+      "fibre_g": 2.2,
+      "sodium_mg": 10.0,
+      "protein_g": 2.5,
+      "fat_g": 0.13,
+      "carb_g": 21.15,
+      "energy_kcal": 93.0,
+      "sugar_g": 1.18
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170393",
+    "canonical_name": "reference_170393",
+    "display_name": "Carrots, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Carrots, raw",
+    "nutrients": {
+      "sodium_mg": 69.0,
+      "protein_g": 0.93,
+      "fat_g": 0.24,
+      "sugar_g": 4.74,
+      "carb_g": 9.58,
+      "energy_kcal": 41.0,
+      "fibre_g": 2.8
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170394",
+    "canonical_name": "carrot_boiled",
+    "display_name": "Carrots, boiled",
+    "category": "vegetable",
+    "physical_state": "cooked",
+    "aliases": [
+      "carrot",
+      "carrots",
+      "cooked carrot",
+      "boiled carrots"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Carrots, cooked, boiled, drained, without salt",
+    "nutrients": {
+      "fat_g": 0.18,
+      "protein_g": 0.76,
+      "fibre_g": 3.0,
+      "sodium_mg": 58.0,
+      "carb_g": 8.22,
+      "energy_kcal": 35.0,
+      "sugar_g": 3.45
+    },
+    "measures": [
+      {
+        "label": "1 tbsp",
+        "weight_g": 9.7
+      },
+      {
+        "label": "0.5 cup slices",
+        "weight_g": 78.0
+      },
+      {
+        "label": "1 carrot",
+        "weight_g": 46.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170397",
+    "canonical_name": "cauliflower_boiled",
+    "display_name": "Cauliflower, boiled",
+    "category": "vegetable",
+    "physical_state": "cooked",
+    "aliases": [
+      "cauliflower",
+      "boiled cauliflower",
+      "cooked cauliflower",
+      "gobi"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Cauliflower, cooked, boiled, drained, without salt",
+    "nutrients": {
+      "sugar_g": 2.08,
+      "carb_g": 4.11,
+      "energy_kcal": 23.0,
+      "fibre_g": 2.3,
+      "sodium_mg": 15.0,
+      "protein_g": 1.84,
+      "fat_g": 0.45
+    },
+    "measures": [
+      {
+        "label": "0.5 cup (1\" pieces)",
+        "weight_g": 62.0
+      },
+      {
+        "label": "3 flowerets",
+        "weight_g": 54.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170419",
+    "canonical_name": "reference_170419",
+    "display_name": "Peas, green, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Peas, green, raw",
+    "nutrients": {
+      "carb_g": 14.45,
+      "energy_kcal": 81.0,
+      "sugar_g": 5.67,
+      "protein_g": 5.42,
+      "sodium_mg": 5.0,
+      "fat_g": 0.4,
+      "fibre_g": 5.7
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170420",
+    "canonical_name": "green_peas_cooked",
+    "display_name": "Green peas, boiled",
+    "category": "vegetable",
+    "physical_state": "cooked",
+    "aliases": [
+      "peas",
+      "green peas",
+      "boiled peas",
+      "matar"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Peas, green, cooked, boiled, drained, without salt",
+    "nutrients": {
+      "carb_g": 15.63,
+      "energy_kcal": 84.0,
+      "sugar_g": 5.93,
+      "fat_g": 0.22,
+      "protein_g": 5.36,
+      "fibre_g": 5.5,
+      "sodium_mg": 3.0
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 160.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170438",
+    "canonical_name": "potato_boiled",
+    "display_name": "Potato, boiled",
+    "category": "vegetable",
+    "physical_state": "cooked",
+    "aliases": [
+      "potato",
+      "boiled potato",
+      "boiled potatoes",
+      "aloo",
+      "cooked potatoes"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Potatoes, boiled, cooked in skin, flesh, without salt",
+    "nutrients": {
+      "carb_g": 20.13,
+      "energy_kcal": 87.0,
+      "fat_g": 0.1,
+      "protein_g": 1.87,
+      "fibre_g": 1.8,
+      "sodium_mg": 4.0,
+      "sugar_g": 0.91
+    },
+    "measures": [
+      {
+        "label": "0.5 cup",
+        "weight_g": 78.0
+      },
+      {
+        "label": "1 potato (2-1/2\" dia, sphere)",
+        "weight_g": 136.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170457",
+    "canonical_name": "reference_170457",
+    "display_name": "Tomatoes, red, ripe, raw, year round average",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Tomatoes, red, ripe, raw, year round average",
+    "nutrients": {
+      "sugar_g": 2.63,
+      "carb_g": 3.89,
+      "energy_kcal": 18.0,
+      "fat_g": 0.2,
+      "fibre_g": 1.2,
+      "sodium_mg": 5.0,
+      "protein_g": 0.88
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170459",
+    "canonical_name": "reference_170459",
+    "display_name": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "carb_g": 18.91,
+      "energy_kcal": 82.0,
+      "sugar_g": 12.18,
+      "sodium_mg": 59.0,
+      "fat_g": 0.47,
+      "protein_g": 4.32,
+      "fibre_g": 4.1
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170886",
+    "canonical_name": "reference_170886",
+    "display_name": "Yogurt, plain, low fat",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Yogurt, plain, low fat",
+    "nutrients": {
+      "sugar_g": 7.04,
+      "energy_kcal": 63.0,
+      "fat_g": 1.55,
+      "carb_g": 7.04,
+      "protein_g": 5.25,
+      "fibre_g": 0.0,
+      "sodium_mg": 70.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170921",
+    "canonical_name": "reference_170921",
+    "display_name": "Spices, coriander leaf, dried",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, coriander leaf, dried",
+    "nutrients": {
+      "protein_g": 21.93,
+      "fibre_g": 10.4,
+      "energy_kcal": 279.0,
+      "fat_g": 4.78,
+      "carb_g": 52.1,
+      "sodium_mg": 211.0,
+      "sugar_g": 7.27
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170923",
+    "canonical_name": "reference_170923",
+    "display_name": "Spices, cumin seed",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, cumin seed",
+    "nutrients": {
+      "protein_g": 17.81,
+      "fibre_g": 10.5,
+      "sodium_mg": 168.0,
+      "fat_g": 22.27,
+      "carb_g": 44.24,
+      "energy_kcal": 375.0,
+      "sugar_g": 2.25
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170929",
+    "canonical_name": "reference_170929",
+    "display_name": "Spices, mustard seed, ground",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, mustard seed, ground",
+    "nutrients": {
+      "sugar_g": 6.79,
+      "protein_g": 26.08,
+      "fibre_g": 12.2,
+      "sodium_mg": 13.0,
+      "fat_g": 36.24,
+      "carb_g": 28.09,
+      "energy_kcal": 508.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170930",
+    "canonical_name": "reference_170930",
+    "display_name": "Spices, parsley, dried",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, parsley, dried",
+    "nutrients": {
+      "sodium_mg": 452.0,
+      "sugar_g": 7.27,
+      "fibre_g": 26.7,
+      "protein_g": 26.63,
+      "fat_g": 5.48,
+      "carb_g": 50.64,
+      "energy_kcal": 292.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "170932",
+    "canonical_name": "reference_170932",
+    "display_name": "Spices, pepper, red or cayenne",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, pepper, red or cayenne",
+    "nutrients": {
+      "fat_g": 17.27,
+      "carb_g": 56.63,
+      "energy_kcal": 318.0,
+      "protein_g": 12.01,
+      "sodium_mg": 30.0,
+      "fibre_g": 27.2,
+      "sugar_g": 10.34
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171078",
+    "canonical_name": "chicken_fried",
+    "display_name": "Chicken breast, fried",
+    "category": "meat",
+    "physical_state": "fried",
+    "aliases": [
+      "fried chicken",
+      "chicken",
+      "fried chicken breast"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Chicken, broilers or fryers, breast, meat only, cooked, fried",
+    "nutrients": {
+      "fibre_g": 0.0,
+      "sodium_mg": 79.0,
+      "protein_g": 33.44,
+      "fat_g": 4.71,
+      "carb_g": 0.51,
+      "energy_kcal": 187.0,
+      "sugar_g": 0.0
+    },
+    "measures": [
+      {
+        "label": "1 unit (yield from 1 lb ready-to-cook chicken)",
+        "weight_g": 52.0
+      },
+      {
+        "label": "0.5 breast, bone and skin removed",
+        "weight_g": 86.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171265",
+    "canonical_name": "milk_whole",
+    "display_name": "Milk, whole",
+    "category": "dairy",
+    "physical_state": "liquid",
+    "aliases": [
+      "milk",
+      "whole milk",
+      "full fat milk",
+      "pal",
+      "paalu"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Milk, whole, 3.25% milkfat, with added vitamin D",
+    "nutrients": {
+      "fat_g": 3.25,
+      "sugar_g": 5.05,
+      "carb_g": 4.8,
+      "energy_kcal": 61.0,
+      "fibre_g": 0.0,
+      "sodium_mg": 43.0,
+      "protein_g": 3.15
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 244.0
+      },
+      {
+        "label": "1 fl oz",
+        "weight_g": 30.5
+      },
+      {
+        "label": "1 tbsp",
+        "weight_g": 15.0
+      },
+      {
+        "label": "1 quart",
+        "weight_g": 976.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171284",
+    "canonical_name": "plain_yogurt",
+    "display_name": "Yogurt, plain, whole milk",
+    "category": "dairy",
+    "physical_state": "raw",
+    "aliases": [
+      "curd",
+      "yogurt",
+      "yoghurt",
+      "dahi",
+      "plain yogurt",
+      "plain curd",
+      "perugu"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Yogurt, plain, whole milk",
+    "nutrients": {
+      "sugar_g": 4.66,
+      "energy_kcal": 61.0,
+      "protein_g": 3.47,
+      "fibre_g": 0.0,
+      "sodium_mg": 46.0,
+      "fat_g": 3.25,
+      "carb_g": 4.66
+    },
+    "measures": [
+      {
+        "label": "1 container (6 oz)",
+        "weight_g": 170.0
+      },
+      {
+        "label": "1 container (8 oz)",
+        "weight_g": 227.0
+      },
+      {
+        "label": "0.5 container (4 oz)",
+        "weight_g": 113.0
+      },
+      {
+        "label": "1 cup (8 fl oz)",
+        "weight_g": 245.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171319",
+    "canonical_name": "reference_171319",
+    "display_name": "Spices, chili powder",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, chili powder",
+    "nutrients": {
+      "sugar_g": 7.19,
+      "sodium_mg": 2867.0,
+      "fat_g": 14.28,
+      "carb_g": 49.7,
+      "energy_kcal": 282.0,
+      "protein_g": 13.46,
+      "fibre_g": 34.8
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171320",
+    "canonical_name": "reference_171320",
+    "display_name": "Spices, cinnamon, ground",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, cinnamon, ground",
+    "nutrients": {
+      "sugar_g": 2.17,
+      "fibre_g": 53.1,
+      "protein_g": 3.99,
+      "sodium_mg": 10.0,
+      "fat_g": 1.24,
+      "carb_g": 80.59,
+      "energy_kcal": 247.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171477",
+    "canonical_name": "chicken_roasted",
+    "display_name": "Chicken breast, roasted",
+    "category": "meat",
+    "physical_state": "cooked",
+    "aliases": [
+      "chicken",
+      "roast chicken",
+      "roasted chicken",
+      "cooked chicken",
+      "chicken breast"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "nutrients": {
+      "fat_g": 3.57,
+      "carb_g": 0.0,
+      "energy_kcal": 165.0,
+      "protein_g": 31.02,
+      "fibre_g": 0.0,
+      "sodium_mg": 74.0,
+      "sugar_g": 0.0
+    },
+    "measures": [
+      {
+        "label": "1 cup, chopped or diced",
+        "weight_g": 140.0
+      },
+      {
+        "label": "1 unit (yield from 1 lb ready-to-cook chicken)",
+        "weight_g": 52.0
+      },
+      {
+        "label": "0.5 breast, bone and skin removed",
+        "weight_g": 86.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171688",
+    "canonical_name": "apple_raw",
+    "display_name": "Apple, raw with skin",
+    "category": "fruit",
+    "physical_state": "raw",
+    "aliases": [
+      "apple",
+      "raw apple",
+      "apple slices"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+    "nutrients": {
+      "carb_g": 13.81,
+      "energy_kcal": 52.0,
+      "fat_g": 0.17,
+      "sugar_g": 10.39,
+      "fibre_g": 2.4,
+      "sodium_mg": 1.0,
+      "protein_g": 0.26
+    },
+    "measures": [
+      {
+        "label": "1 cup, quartered or chopped",
+        "weight_g": 125.0
+      },
+      {
+        "label": "1 cup slices",
+        "weight_g": 109.0
+      },
+      {
+        "label": "1 large (3-1/4\" dia)",
+        "weight_g": 223.0
+      },
+      {
+        "label": "1 medium (3\" dia)",
+        "weight_g": 182.0
+      },
+      {
+        "label": "1 small (2-3/4\" dia)",
+        "weight_g": 149.0
+      },
+      {
+        "label": "1 extra small (2-1/2\" dia)",
+        "weight_g": 101.0
+      },
+      {
+        "label": "1 NLEA serving",
+        "weight_g": 242.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "171844",
+    "canonical_name": "roti",
+    "display_name": "Chapati or roti, plain",
+    "category": "bread",
+    "physical_state": "cooked",
+    "aliases": [
+      "chapati",
+      "chapathi",
+      "chapattis",
+      "roti",
+      "rotis",
+      "fulka",
+      "phulka",
+      "flatbread",
+      "wheat roti",
+      "whole wheat chapati"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Bread, chapati or roti, plain, commercially prepared",
+    "nutrients": {
+      "fat_g": 7.45,
+      "carb_g": 46.36,
+      "energy_kcal": 297.0,
+      "sugar_g": 2.72,
+      "protein_g": 11.25,
+      "fibre_g": 4.9,
+      "sodium_mg": 409.0
+    },
+    "measures": [
+      {
+        "label": "1 piece",
+        "weight_g": 68.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "172179",
+    "canonical_name": "reference_172179",
+    "display_name": "Cheese, cottage, creamed, large or small curd",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Cheese, cottage, creamed, large or small curd",
+    "nutrients": {
+      "carb_g": 3.38,
+      "energy_kcal": 98.0,
+      "protein_g": 11.12,
+      "fat_g": 4.3,
+      "sugar_g": 2.67,
+      "sodium_mg": 315.0,
+      "fibre_g": 0.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "172231",
+    "canonical_name": "reference_172231",
+    "display_name": "Spices, turmeric, ground",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Spices, turmeric, ground",
+    "nutrients": {
+      "sugar_g": 3.21,
+      "fat_g": 3.25,
+      "carb_g": 67.14,
+      "energy_kcal": 312.0,
+      "protein_g": 9.68,
+      "fibre_g": 22.7,
+      "sodium_mg": 27.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "172232",
+    "canonical_name": "reference_172232",
+    "display_name": "Basil, fresh",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Basil, fresh",
+    "nutrients": {
+      "sugar_g": 0.3,
+      "fat_g": 0.64,
+      "carb_g": 2.65,
+      "energy_kcal": 23.0,
+      "fibre_g": 1.6,
+      "sodium_mg": 4.0,
+      "protein_g": 3.15
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "172336",
+    "canonical_name": "canola_oil",
+    "display_name": "Canola oil",
+    "category": "oil",
+    "physical_state": "liquid",
+    "aliases": [
+      "canola oil",
+      "rapeseed oil"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Oil, canola",
+    "nutrients": {
+      "fat_g": 100.0,
+      "protein_g": 0.0,
+      "carb_g": 0.0,
+      "energy_kcal": 884.0,
+      "fibre_g": 0.0,
+      "sodium_mg": 0.0,
+      "sugar_g": 0.0
+    },
+    "measures": [
+      {
+        "label": "1 tbsp",
+        "weight_g": 14.0
+      },
+      {
+        "label": "1 cup",
+        "weight_g": 218.0
+      },
+      {
+        "label": "1 tsp",
+        "weight_g": 4.5
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "172421",
+    "canonical_name": "lentils_boiled",
+    "display_name": "Lentils, boiled",
+    "category": "pulse",
+    "physical_state": "cooked",
+    "aliases": [
+      "boiled lentils",
+      "cooked lentils",
+      "lentils"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Lentils, mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "sugar_g": 1.8,
+      "carb_g": 20.13,
+      "energy_kcal": 116.0,
+      "protein_g": 9.02,
+      "fibre_g": 7.9,
+      "sodium_mg": 2.0,
+      "fat_g": 0.38
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 198.0
+      },
+      {
+        "label": "1 tbsp",
+        "weight_g": 12.3
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "172437",
+    "canonical_name": "pigeon_peas_cooked",
+    "display_name": "Pigeon peas, boiled",
+    "category": "pulse",
+    "physical_state": "cooked",
+    "aliases": [
+      "toor dal",
+      "arhar dal",
+      "cooked pigeon peas",
+      "cooked red gram",
+      "boiled toor dal"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Pigeon peas (red gram), mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "fibre_g": 6.7,
+      "fat_g": 0.38,
+      "carb_g": 23.25,
+      "energy_kcal": 121.0,
+      "protein_g": 6.76,
+      "sodium_mg": 5.0
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 168.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "172480",
+    "canonical_name": "reference_172480",
+    "display_name": "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, cooked",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, cooked",
+    "nutrients": {
+      "fat_g": 20.94,
+      "carb_g": 0.0,
+      "energy_kcal": 294.0,
+      "sodium_mg": 72.0,
+      "protein_g": 24.52,
+      "fibre_g": 0.0,
+      "sugar_g": 0.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173410",
+    "canonical_name": "reference_173410",
+    "display_name": "Butter, salted",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Butter, salted",
+    "nutrients": {
+      "fibre_g": 0.0,
+      "sodium_mg": 643.0,
+      "energy_kcal": 717.0,
+      "fat_g": 81.11,
+      "carb_g": 0.06,
+      "protein_g": 0.85,
+      "sugar_g": 0.06
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173412",
+    "canonical_name": "ghee",
+    "display_name": "Ghee (butter oil)",
+    "category": "oil",
+    "physical_state": "liquid",
+    "aliases": [
+      "ghee",
+      "clarified butter",
+      "butter oil",
+      "neyyi"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Butter oil, anhydrous",
+    "nutrients": {
+      "fibre_g": 0.0,
+      "energy_kcal": 876.0,
+      "carb_g": 0.0,
+      "fat_g": 99.48,
+      "protein_g": 0.28,
+      "sodium_mg": 2.0,
+      "sugar_g": 0.0
+    },
+    "measures": [
+      {
+        "label": "1 tbsp",
+        "weight_g": 12.8
+      },
+      {
+        "label": "1 cup",
+        "weight_g": 205.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173424",
+    "canonical_name": "egg_boiled",
+    "display_name": "Egg, hard-boiled",
+    "category": "meat",
+    "physical_state": "cooked",
+    "aliases": [
+      "boiled egg",
+      "egg",
+      "eggs",
+      "hard boiled egg",
+      "hardboiled egg",
+      "anda",
+      "boiled eggs"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Egg, whole, cooked, hard-boiled",
+    "nutrients": {
+      "sugar_g": 1.12,
+      "fibre_g": 0.0,
+      "energy_kcal": 155.0,
+      "protein_g": 12.58,
+      "sodium_mg": 124.0,
+      "fat_g": 10.61,
+      "carb_g": 1.12
+    },
+    "measures": [
+      {
+        "label": "1 cup, chopped",
+        "weight_g": 136.0
+      },
+      {
+        "label": "1 tbsp",
+        "weight_g": 8.5
+      },
+      {
+        "label": "1 large",
+        "weight_g": 50.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173430",
+    "canonical_name": "reference_173430",
+    "display_name": "Butter, without salt",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Butter, without salt",
+    "nutrients": {
+      "sugar_g": 0.06,
+      "energy_kcal": 717.0,
+      "fat_g": 81.11,
+      "carb_g": 0.06,
+      "protein_g": 0.85,
+      "fibre_g": 0.0,
+      "sodium_mg": 11.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173468",
+    "canonical_name": "reference_173468",
+    "display_name": "Salt, table",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Salt, table",
+    "nutrients": {
+      "fibre_g": 0.0,
+      "sodium_mg": 38758.0,
+      "protein_g": 0.0,
+      "fat_g": 0.0,
+      "carb_g": 0.0,
+      "energy_kcal": 0.0,
+      "sugar_g": 0.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173647",
+    "canonical_name": "reference_173647",
+    "display_name": "Beverages, water, tap, drinking",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Beverages, water, tap, drinking",
+    "nutrients": {
+      "fat_g": 0.0,
+      "carb_g": 0.0,
+      "energy_kcal": 0.0,
+      "protein_g": 0.0,
+      "fibre_g": 0.0,
+      "sodium_mg": 4.0,
+      "sugar_g": 0.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173756",
+    "canonical_name": "reference_173756",
+    "display_name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "nutrients": {
+      "sugar_g": 10.7,
+      "carb_g": 62.95,
+      "energy_kcal": 378.0,
+      "fibre_g": 12.2,
+      "protein_g": 20.47,
+      "sodium_mg": 24.0,
+      "fat_g": 6.04
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173757",
+    "canonical_name": "chickpeas_boiled",
+    "display_name": "Chickpeas, boiled",
+    "category": "pulse",
+    "physical_state": "cooked",
+    "aliases": [
+      "chickpeas",
+      "garbanzo beans",
+      "boiled chana",
+      "kabuli chana"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "fibre_g": 7.6,
+      "sugar_g": 4.8,
+      "carb_g": 27.42,
+      "energy_kcal": 164.0,
+      "fat_g": 2.59,
+      "sodium_mg": 7.0,
+      "protein_g": 8.86
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 164.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173901",
+    "canonical_name": "reference_173901",
+    "display_name": "Cereals, CREAM OF WHEAT, regular, 10 minute cooking, dry",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Cereals, CREAM OF WHEAT, regular, 10 minute cooking, dry",
+    "nutrients": {
+      "sugar_g": 0.2,
+      "fibre_g": 3.8,
+      "fat_g": 1.5,
+      "carb_g": 76.5,
+      "energy_kcal": 370.0,
+      "protein_g": 10.5,
+      "sodium_mg": 7.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "173944",
+    "canonical_name": "banana_raw",
+    "display_name": "Banana, raw",
+    "category": "fruit",
+    "physical_state": "raw",
+    "aliases": [
+      "banana",
+      "bananas",
+      "raw banana",
+      "ripe banana",
+      "arati pandu"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Bananas, raw",
+    "nutrients": {
+      "carb_g": 22.84,
+      "energy_kcal": 89.0,
+      "fibre_g": 2.6,
+      "sodium_mg": 1.0,
+      "protein_g": 1.09,
+      "sugar_g": 12.23,
+      "fat_g": 0.33
+    },
+    "measures": [
+      {
+        "label": "1 cup, mashed",
+        "weight_g": 225.0
+      },
+      {
+        "label": "1 cup, sliced",
+        "weight_g": 150.0
+      },
+      {
+        "label": "1 extra small (less than 6\" long)",
+        "weight_g": 81.0
+      },
+      {
+        "label": "1 small (6\" to 6-7/8\" long)",
+        "weight_g": 101.0
+      },
+      {
+        "label": "1 medium (7\" to 7-7/8\" long)",
+        "weight_g": 118.0
+      },
+      {
+        "label": "1 large (8\" to 8-7/8\" long)",
+        "weight_g": 136.0
+      },
+      {
+        "label": "1 extra large (9\" or longer)",
+        "weight_g": 152.0
+      },
+      {
+        "label": "1 NLEA serving",
+        "weight_g": 126.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "174257",
+    "canonical_name": "mung_beans_cooked",
+    "display_name": "Mung beans, boiled",
+    "category": "pulse",
+    "physical_state": "cooked",
+    "aliases": [
+      "moong dal",
+      "mung beans",
+      "boiled moong"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Mung beans, mature seeds, cooked, boiled, without salt",
+    "nutrients": {
+      "sugar_g": 2.0,
+      "carb_g": 19.15,
+      "energy_kcal": 105.0,
+      "fat_g": 0.38,
+      "protein_g": 7.02,
+      "fibre_g": 7.6,
+      "sodium_mg": 2.0
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 202.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "175103",
+    "canonical_name": "reference_175103",
+    "display_name": "Beverages, water, tap, municipal",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Beverages, water, tap, municipal",
+    "nutrients": {
+      "carb_g": 0.0,
+      "sodium_mg": 3.0,
+      "fat_g": 0.0,
+      "energy_kcal": 0.0,
+      "protein_g": 0.0,
+      "fibre_g": 0.0,
+      "sugar_g": 0.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "175177",
+    "canonical_name": "tilapia_cooked",
+    "display_name": "Tilapia, cooked",
+    "category": "meat",
+    "physical_state": "cooked",
+    "aliases": [
+      "tilapia",
+      "grilled tilapia",
+      "cooked tilapia"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, SR Legacy, April 2018. Fish, tilapia, cooked, dry heat",
+    "nutrients": {
+      "protein_g": 26.15,
+      "fibre_g": 0.0,
+      "sodium_mg": 56.0,
+      "fat_g": 2.65,
+      "carb_g": 0.0,
+      "energy_kcal": 128.0,
+      "sugar_g": 0.0
+    },
+    "measures": [
+      {
+        "label": "1 fillet",
+        "weight_g": 87.0
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2705384",
+    "canonical_name": "reference_2705384",
+    "display_name": "Milk, NFS",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Milk, NFS",
+    "nutrients": {
+      "protein_g": 3.33,
+      "fat_g": 2.14,
+      "carb_g": 4.83,
+      "energy_kcal": 52.0,
+      "sugar_g": 4.88,
+      "fibre_g": 0.0,
+      "sodium_mg": 39.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2705740",
+    "canonical_name": "paneer",
+    "display_name": "Paneer",
+    "category": "dairy",
+    "physical_state": "raw",
+    "aliases": [
+      "paneer",
+      "fresh paneer",
+      "raw paneer"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Cheese, paneer",
+    "nutrients": {
+      "protein_g": 15.9,
+      "fat_g": 15.5,
+      "carb_g": 22.5,
+      "energy_kcal": 299,
+      "sugar_g": 23.3,
+      "fibre_g": 0.0,
+      "sodium_mg": 185
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 246
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2705929",
+    "canonical_name": "reference_2705929",
+    "display_name": "Chicken, NS as to part and cooking method, NS as to skin eaten",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Chicken, NS as to part and cooking method, NS as to skin eaten",
+    "nutrients": {
+      "protein_g": 26.8,
+      "fat_g": 6.36,
+      "carb_g": 0.0,
+      "energy_kcal": 164,
+      "sugar_g": 0.0,
+      "fibre_g": 0.0,
+      "sodium_mg": 345
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2705937",
+    "canonical_name": "reference_2705937",
+    "display_name": "Chicken, NS as to part, rotisserie, skin not eaten",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Chicken, NS as to part, rotisserie, skin not eaten",
+    "nutrients": {
+      "protein_g": 26.8,
+      "fat_g": 6.36,
+      "carb_g": 0.0,
+      "energy_kcal": 164,
+      "sugar_g": 0.0,
+      "fibre_g": 0.0,
+      "sodium_mg": 345
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2706437",
+    "canonical_name": "chicken_curry",
+    "display_name": "Chicken curry",
+    "category": "composite",
+    "physical_state": "gravy",
+    "aliases": [
+      "chicken curry",
+      "chicken gravy",
+      "murgh curry"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Chicken curry",
+    "nutrients": {
+      "protein_g": 6.48,
+      "fat_g": 6.48,
+      "carb_g": 6.54,
+      "energy_kcal": 107,
+      "sugar_g": 2.56,
+      "fibre_g": 1.4,
+      "sodium_mg": 376
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 240
+      }
+    ],
+    "recipe": {
+      "173468": 0.00390625,
+      "2705929": 0.1953125,
+      "2710178": 0.390625,
+      "2710180": 0.01953125,
+      "2710810": 0.390625
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2706490",
+    "canonical_name": "meat_biryani",
+    "display_name": "Biryani with meat",
+    "category": "composite",
+    "physical_state": "cooked",
+    "aliases": [
+      "meat biryani",
+      "biryani with meat",
+      "mutton biryani"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Biryani with meat",
+    "nutrients": {
+      "protein_g": 8.5,
+      "fat_g": 6.79,
+      "carb_g": 12.2,
+      "energy_kcal": 145,
+      "sugar_g": 1.69,
+      "fibre_g": 1.0,
+      "sodium_mg": 98.0
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 196
+      }
+    ],
+    "recipe": {
+      "168576": 0.027292121219472623,
+      "168878": 0.19165134011896331,
+      "169230": 0.002558787987221222,
+      "169231": 0.0018194747479648415,
+      "169997": 0.009703865322479155,
+      "170000": 0.13342814818408838,
+      "170093": 0.20256818860675235,
+      "170459": 0.009703865322479155,
+      "170886": 0.049532774047012194,
+      "170923": 0.0006064915826549472,
+      "171320": 0.0007884390574514314,
+      "172231": 0.000667140740920442,
+      "172232": 0.0018194747479648415,
+      "172480": 0.27510458189228404,
+      "173410": 0.00849088215716926,
+      "173468": 0.0018194747479648415,
+      "173647": 0.026950969704229215,
+      "2705384": 0.05549397981292767
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2706538",
+    "canonical_name": "chicken_biryani",
+    "display_name": "Chicken biryani",
+    "category": "composite",
+    "physical_state": "cooked",
+    "aliases": [
+      "chicken biryani",
+      "biryani with chicken",
+      "chicken biriyani"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Biryani with chicken",
+    "nutrients": {
+      "protein_g": 7.15,
+      "fat_g": 2.38,
+      "carb_g": 13.6,
+      "energy_kcal": 104,
+      "sugar_g": 1.88,
+      "fibre_g": 1.1,
+      "sodium_mg": 161
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 196
+      }
+    ],
+    "recipe": {
+      "168576": 0.03033855808249526,
+      "168878": 0.21304409675707783,
+      "169230": 0.0028444083677788335,
+      "169231": 0.0020225705388330173,
+      "169997": 0.010787042873776092,
+      "170000": 0.14832183951442127,
+      "170093": 0.22517951999007593,
+      "170459": 0.010787042873776092,
+      "170886": 0.05506178615901046,
+      "170923": 0.0006741901796110057,
+      "171320": 0.0008764472334943075,
+      "172231": 0.000764194568589075,
+      "172232": 0.0020225705388330173,
+      "173410": 0.00943866251455408,
+      "173468": 0.0020225705388330173,
+      "173647": 0.029959326106464068,
+      "2705384": 0.06168840143440703,
+      "2705937": 0.19416677172796967
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2707427",
+    "canonical_name": "dal",
+    "display_name": "Dal",
+    "category": "composite",
+    "physical_state": "gravy",
+    "aliases": [
+      "dal",
+      "dhal",
+      "daal",
+      "toor dal",
+      "dal fry",
+      "dal tadka",
+      "lentil stew",
+      "pappu",
+      "yellow dal",
+      "lentil dal"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Dal",
+    "nutrients": {
+      "protein_g": 8.6,
+      "fat_g": 4.31,
+      "carb_g": 19.2,
+      "energy_kcal": 145,
+      "sugar_g": 1.71,
+      "fibre_g": 7.5,
+      "sodium_mg": 309
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 240
+      }
+    ],
+    "recipe": {
+      "172421": 0.9523809523809524,
+      "173412": 0.03968253968253968,
+      "173468": 0.007936507936507938
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2707429",
+    "canonical_name": "papad",
+    "display_name": "Papad, grilled or broiled",
+    "category": "other",
+    "physical_state": "cooked",
+    "aliases": [
+      "papad",
+      "pappad",
+      "papadum",
+      "poppadom",
+      "roasted papad",
+      "appadam"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Papad, grilled or broiled",
+    "nutrients": {
+      "protein_g": 25.6,
+      "fat_g": 3.25,
+      "carb_g": 59.9,
+      "energy_kcal": 371,
+      "sugar_g": 0.0,
+      "fibre_g": 18.6,
+      "sodium_mg": 1740.0
+    },
+    "measures": [
+      {
+        "label": "1 papad",
+        "weight_g": 9
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2707430",
+    "canonical_name": "sambar",
+    "display_name": "Sambar, vegetable stew",
+    "category": "composite",
+    "physical_state": "gravy",
+    "aliases": [
+      "sambar",
+      "sambhar",
+      "sambaar",
+      "sambar stew"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Sambar, vegetable stew",
+    "nutrients": {
+      "protein_g": 4.33,
+      "fat_g": 2.71,
+      "carb_g": 11.8,
+      "energy_kcal": 86.0,
+      "sugar_g": 1.97,
+      "fibre_g": 4.0,
+      "sodium_mg": 207
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 248
+      }
+    ],
+    "recipe": {
+      "167763": 0.010666910777303607,
+      "169263": 0.03723721580440532,
+      "170093": 0.03630628540929519,
+      "170929": 0.0016291281914427328,
+      "171319": 0.0009697191615730552,
+      "172231": 0.0008789534480498172,
+      "172421": 0.38400878798292987,
+      "173468": 0.004654651975550665,
+      "173647": 0.36771750606850256,
+      "2710180": 0.021721709219236437,
+      "2710795": 0.05585582370660798,
+      "2710796": 0.048873845743281984,
+      "2710803": 0.02947946251182088
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2707431",
+    "canonical_name": "lentil_curry",
+    "display_name": "Lentil curry",
+    "category": "composite",
+    "physical_state": "gravy",
+    "aliases": [
+      "lentil curry",
+      "lentil gravy"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Lentil curry",
+    "nutrients": {
+      "protein_g": 3.68,
+      "fat_g": 5.65,
+      "carb_g": 12.3,
+      "energy_kcal": 111,
+      "sugar_g": 3.21,
+      "fibre_g": 3.4,
+      "sodium_mg": 383
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 240
+      }
+    ],
+    "recipe": {
+      "172421": 0.14619883040935674,
+      "173468": 0.005847953216374269,
+      "173757": 0.14619883040935674,
+      "2710178": 0.38986354775828463,
+      "2710180": 0.019493177387914232,
+      "2710810": 0.2923976608187135
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2707613",
+    "canonical_name": "naan",
+    "display_name": "Naan",
+    "category": "bread",
+    "physical_state": "cooked",
+    "aliases": [
+      "naan",
+      "naan bread",
+      "plain naan"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Bread, naan",
+    "nutrients": {
+      "protein_g": 11.1,
+      "fat_g": 7.28,
+      "carb_g": 50.2,
+      "energy_kcal": 311,
+      "sugar_g": 3.7,
+      "fibre_g": 5.2,
+      "sodium_mg": 508
+    },
+    "measures": [
+      {
+        "label": "1 piece (1/4 of 10\" dia)",
+        "weight_g": 44
+      },
+      {
+        "label": "1 surface inch",
+        "weight_g": 2.4
+      },
+      {
+        "label": "1 Naan (10\" dia)",
+        "weight_g": 177
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2707715",
+    "canonical_name": "paratha",
+    "display_name": "Paratha",
+    "category": "bread",
+    "physical_state": "fried",
+    "aliases": [
+      "paratha",
+      "parotta",
+      "plain paratha"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Bread, paratha",
+    "nutrients": {
+      "protein_g": 6.36,
+      "fat_g": 13.2,
+      "carb_g": 45.4,
+      "energy_kcal": 326,
+      "sugar_g": 4.15,
+      "fibre_g": 9.6,
+      "sodium_mg": 452
+    },
+    "measures": [
+      {
+        "label": "1 paratha",
+        "weight_g": 70
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2708346",
+    "canonical_name": "idli",
+    "display_name": "Idli",
+    "category": "cereal",
+    "physical_state": "cooked",
+    "aliases": [
+      "idli",
+      "idlis",
+      "idly",
+      "steamed idli",
+      "steamed rice cake"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Idli",
+    "nutrients": {
+      "protein_g": 6.36,
+      "fat_g": 0.35,
+      "carb_g": 25.0,
+      "energy_kcal": 128,
+      "sugar_g": 1.85,
+      "fibre_g": 5.8,
+      "sodium_mg": 252
+    },
+    "measures": [
+      {
+        "label": "1 item",
+        "weight_g": 38
+      },
+      {
+        "label": "1 surface inch",
+        "weight_g": 9.8
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2708347",
+    "canonical_name": "dosa",
+    "display_name": "Dosa, plain",
+    "category": "cereal",
+    "physical_state": "cooked",
+    "aliases": [
+      "dosa",
+      "dosai",
+      "plain dosa",
+      "rice crepe"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Dosa, plain",
+    "nutrients": {
+      "protein_g": 5.7,
+      "fat_g": 4.05,
+      "carb_g": 37.0,
+      "energy_kcal": 210,
+      "sugar_g": 0.3,
+      "fibre_g": 1.8,
+      "sodium_mg": 309
+    },
+    "measures": [
+      {
+        "label": "1 small",
+        "weight_g": 35
+      },
+      {
+        "label": "1 large",
+        "weight_g": 155
+      },
+      {
+        "label": "1 surface inch",
+        "weight_g": 1
+      },
+      {
+        "label": "1 medium",
+        "weight_g": 80
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2708730",
+    "canonical_name": "samosa",
+    "display_name": "Samosa",
+    "category": "composite",
+    "physical_state": "fried",
+    "aliases": [
+      "samosa",
+      "samosas",
+      "fried samosa"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Samosa",
+    "nutrients": {
+      "protein_g": 5.14,
+      "fat_g": 17.5,
+      "carb_g": 33.2,
+      "energy_kcal": 310,
+      "sugar_g": 1.28,
+      "fibre_g": 1.8,
+      "sodium_mg": 388
+    },
+    "measures": [
+      {
+        "label": "1 small/individual",
+        "weight_g": 25
+      },
+      {
+        "label": "1 regular/large",
+        "weight_g": 100
+      }
+    ],
+    "recipe": {
+      "168894": 0.3546099290780142,
+      "169768": 0.3546099290780142,
+      "170017": 0.03546099290780142,
+      "171284": 0.09456264775413711,
+      "173430": 0.03546099290780142,
+      "173468": 0.0070921985815602835,
+      "2710180": 0.1182033096926714
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2708985",
+    "canonical_name": "vegetable_biryani",
+    "display_name": "Vegetable biryani",
+    "category": "composite",
+    "physical_state": "cooked",
+    "aliases": [
+      "vegetable biryani",
+      "veg biryani",
+      "biryani with vegetables",
+      "vegetable biriyani"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Biryani with vegetables",
+    "nutrients": {
+      "protein_g": 1.93,
+      "fat_g": 3.2,
+      "carb_g": 17.9,
+      "energy_kcal": 109,
+      "sugar_g": 1.18,
+      "fibre_g": 1.2,
+      "sodium_mg": 177
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 172
+      }
+    ],
+    "recipe": {
+      "168877": 0.17982499625769605,
+      "170000": 0.09720270067983569,
+      "170026": 0.048601350339917845,
+      "170393": 0.04147315229006323,
+      "170419": 0.04698130532858725,
+      "170457": 0.07970621455746527,
+      "170923": 0.001296036009064476,
+      "171320": 0.002527270217675728,
+      "172231": 0.0014690568162745834,
+      "173410": 0.03628900825380533,
+      "173468": 0.0038881080271934276,
+      "173647": 0.46074080122242117
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2709128",
+    "canonical_name": "upma",
+    "display_name": "Upma",
+    "category": "composite",
+    "physical_state": "cooked",
+    "aliases": [
+      "upma",
+      "uppuma",
+      "rava upma",
+      "semolina upma"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Upma",
+    "nutrients": {
+      "protein_g": 1.98,
+      "fat_g": 2.64,
+      "carb_g": 13.8,
+      "energy_kcal": 87.0,
+      "sugar_g": 1.61,
+      "fibre_g": 1.3,
+      "sodium_mg": 98.0
+    },
+    "measures": [
+      {
+        "label": "1 cup, cooked",
+        "weight_g": 170
+      }
+    ],
+    "recipe": {
+      "168576": 0.0725470044132761,
+      "169231": 0.0008060778268141789,
+      "170000": 0.17733712189911935,
+      "170457": 0.198295145396288,
+      "170923": 0.0016121556536283577,
+      "170929": 0.0012695725772323317,
+      "173468": 0.0024182334804425366,
+      "173647": 0.3820808899099208,
+      "173901": 0.1410636196924813,
+      "2710180": 0.02257017915079701
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2709129",
+    "canonical_name": "dosa_filled",
+    "display_name": "Dosa with filling",
+    "category": "composite",
+    "physical_state": "cooked",
+    "aliases": [
+      "dosa with filling",
+      "masala dosa",
+      "stuffed dosa"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Dosa, with filling",
+    "nutrients": {
+      "protein_g": 5.46,
+      "fat_g": 4.27,
+      "carb_g": 30.8,
+      "energy_kcal": 184,
+      "sugar_g": 1.1,
+      "fibre_g": 2.2,
+      "sodium_mg": 330
+    },
+    "measures": [
+      {
+        "label": "1 large",
+        "weight_g": 523
+      },
+      {
+        "label": "1 medium",
+        "weight_g": 267
+      },
+      {
+        "label": "1 surface inch",
+        "weight_g": 3.4
+      },
+      {
+        "label": "1 small",
+        "weight_g": 113
+      }
+    ],
+    "recipe": {
+      "2708347": 0.7,
+      "2710066": 0.3
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2709631",
+    "canonical_name": "palak_paneer",
+    "display_name": "Palak paneer",
+    "category": "composite",
+    "physical_state": "gravy",
+    "aliases": [
+      "palak paneer",
+      "spinach paneer",
+      "saag paneer"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Palak Paneer",
+    "nutrients": {
+      "protein_g": 5.42,
+      "fat_g": 7.02,
+      "carb_g": 4.28,
+      "energy_kcal": 101,
+      "sugar_g": 1.89,
+      "fibre_g": 0.9,
+      "sodium_mg": 242
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 200
+      }
+    ],
+    "recipe": {
+      "168462": 0.3519907187087291,
+      "169230": 0.003959895585473203,
+      "169231": 0.0014079628748349163,
+      "170000": 0.10559721561261873,
+      "170457": 0.1281246216099774,
+      "170921": 0.0008447777249009498,
+      "170923": 0.0014079628748349163,
+      "172179": 0.3519907187087291,
+      "173412": 0.0032854813684272772,
+      "173468": 0.0021119443122523747,
+      "2710180": 0.04927870061922207
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710066",
+    "canonical_name": "pakora",
+    "display_name": "Pakora",
+    "category": "composite",
+    "physical_state": "fried",
+    "aliases": [
+      "pakora",
+      "pakoras",
+      "pakoda",
+      "bhajiya"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Pakora",
+    "nutrients": {
+      "protein_g": 4.92,
+      "fat_g": 4.77,
+      "carb_g": 16.2,
+      "energy_kcal": 125,
+      "sugar_g": 2.97,
+      "fibre_g": 3.2,
+      "sodium_mg": 380
+    },
+    "measures": [
+      {
+        "label": "1 pakora",
+        "weight_g": 12
+      }
+    ],
+    "recipe": {
+      "169130": 0.00799126714326584,
+      "169228": 0.023973801429797516,
+      "169986": 0.03196506857306336,
+      "170000": 0.04794760285959503,
+      "170026": 0.04794760285959503,
+      "170930": 0.0006920437346068217,
+      "170932": 0.0007192140428939255,
+      "172231": 0.0008790393857592423,
+      "173468": 0.009589520571919008,
+      "173756": 0.22655242351158655,
+      "175103": 0.5681790938862011,
+      "2710180": 0.03356332200171652
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710067",
+    "canonical_name": "vegetable_curry",
+    "display_name": "Vegetable curry",
+    "category": "composite",
+    "physical_state": "gravy",
+    "aliases": [
+      "vegetable curry",
+      "mixed vegetable curry",
+      "mixed veg curry",
+      "mixed veg gravy",
+      "veg curry"
+    ],
+    "is_composite": true,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Vegetable curry",
+    "nutrients": {
+      "protein_g": 1.6,
+      "fat_g": 5.27,
+      "carb_g": 8.81,
+      "energy_kcal": 86.0,
+      "sugar_g": 3.18,
+      "fibre_g": 1.8,
+      "sodium_mg": 388
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 240
+      }
+    ],
+    "recipe": {
+      "173468": 0.005847953216374269,
+      "2710178": 0.38986354775828463,
+      "2710180": 0.019493177387914232,
+      "2710810": 0.584795321637427
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710178",
+    "canonical_name": "reference_2710178",
+    "display_name": "Curry sauce",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Curry sauce",
+    "nutrients": {
+      "protein_g": 1.39,
+      "fat_g": 8.22,
+      "carb_g": 5.03,
+      "energy_kcal": 95.0,
+      "sugar_g": 3.37,
+      "fibre_g": 1.4,
+      "sodium_mg": 383
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710180",
+    "canonical_name": "reference_2710180",
+    "display_name": "Vegetable oil, NFS",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Vegetable oil, NFS",
+    "nutrients": {
+      "protein_g": 0.0,
+      "fat_g": 100,
+      "carb_g": 0.0,
+      "energy_kcal": 900,
+      "sugar_g": 0.0,
+      "fibre_g": 0.0,
+      "sodium_mg": 0.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710488",
+    "canonical_name": "black_tea",
+    "display_name": "Black tea, hot",
+    "category": "other",
+    "physical_state": "liquid",
+    "aliases": [
+      "black tea",
+      "plain black tea",
+      "unsweetened black tea"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Tea, hot, leaf, black",
+    "nutrients": {
+      "protein_g": 0.0,
+      "fat_g": 0.0,
+      "carb_g": 0.3,
+      "energy_kcal": 1.0,
+      "sugar_g": 0.0,
+      "fibre_g": 0.0,
+      "sodium_mg": 3.0
+    },
+    "measures": [
+      {
+        "label": "1 small",
+        "weight_g": 360
+      },
+      {
+        "label": "1 large",
+        "weight_g": 600
+      },
+      {
+        "label": "1 cup",
+        "weight_g": 240
+      },
+      {
+        "label": "1 fl oz",
+        "weight_g": 30
+      },
+      {
+        "label": "1 medium",
+        "weight_g": 480
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710506",
+    "canonical_name": "milk_tea",
+    "display_name": "Tea, hot, with milk",
+    "category": "other",
+    "physical_state": "liquid",
+    "aliases": [
+      "milk tea",
+      "chai",
+      "tea with milk"
+    ],
+    "is_composite": false,
+    "recipe_only": false,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Tea, hot, with milk",
+    "nutrients": {
+      "protein_g": 1.58,
+      "fat_g": 1.05,
+      "carb_g": 8.95,
+      "energy_kcal": 51.0,
+      "sugar_g": 8.72,
+      "fibre_g": 0.1,
+      "sodium_mg": 20.0
+    },
+    "measures": [
+      {
+        "label": "1 cup",
+        "weight_g": 240
+      },
+      {
+        "label": "1 fl oz",
+        "weight_g": 30
+      },
+      {
+        "label": "1 large",
+        "weight_g": 600
+      },
+      {
+        "label": "1 small",
+        "weight_g": 360
+      },
+      {
+        "label": "1 medium",
+        "weight_g": 480
+      }
+    ]
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710795",
+    "canonical_name": "reference_2710795",
+    "display_name": "Tomatoes, cooked, as ingredient",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Tomatoes, cooked, as ingredient",
+    "nutrients": {
+      "protein_g": 1.1,
+      "fat_g": 0.25,
+      "carb_g": 4.86,
+      "energy_kcal": 22.0,
+      "sugar_g": 3.29,
+      "fibre_g": 1.5,
+      "sodium_mg": 6.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710796",
+    "canonical_name": "reference_2710796",
+    "display_name": "Onions, cooked, as ingredient",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Onions, cooked, as ingredient",
+    "nutrients": {
+      "protein_g": 1.29,
+      "fat_g": 0.12,
+      "carb_g": 11.0,
+      "energy_kcal": 47.0,
+      "sugar_g": 4.99,
+      "fibre_g": 2.0,
+      "sodium_mg": 5.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710803",
+    "canonical_name": "reference_2710803",
+    "display_name": "Green beans, cooked, as ingredient",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Green beans, cooked, as ingredient",
+    "nutrients": {
+      "protein_g": 2.05,
+      "fat_g": 0.29,
+      "carb_g": 7.72,
+      "energy_kcal": 42.0,
+      "sugar_g": 2.43,
+      "fibre_g": 3.1,
+      "sodium_mg": 0.0
+    }
+  },
+  {
+    "source": "USDA_FDC",
+    "source_ref": "2710810",
+    "canonical_name": "reference_2710810",
+    "display_name": "Vegetables as ingredient in curry",
+    "category": "other",
+    "physical_state": "any",
+    "aliases": [],
+    "is_composite": false,
+    "recipe_only": true,
+    "note": "USDA FoodData Central, FNDDS 2021–2023. Vegetables as ingredient in curry",
+    "nutrients": {
+      "protein_g": 1.81,
+      "fat_g": 0.2,
+      "carb_g": 11.7,
+      "energy_kcal": 53.0,
+      "sugar_g": 3.2,
+      "fibre_g": 2.2,
+      "sodium_mg": 20.0
+    }
+  }
+]

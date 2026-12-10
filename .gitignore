@@ -16,3 +16,24 @@ Thumbs.db
 .idea/
 # Dependencies
 node_modules/
+
+# Application runtime
+.env
+.venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+data/app.db*
+data/users.db*
+data/.jwt_secret
+data/artifacts/
+data/chroma/
+frontend/dist/
+
+# Local checks and demo input
+.audit/
+.playwright-mcp/
+/test_thali_south_indian.jpg

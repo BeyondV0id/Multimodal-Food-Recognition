@@ -1,0 +1,36 @@
+{
+  "kb_version": "2026.11.1",
+  "files": {
+    "ifct.json": {
+      "sha256": "959f246452a8a7fe936624b8e47e9cee12a8c74c9eaa2ddd9f93ce9eeea01f62",
+      "records": 13
+    },
+    "usda.json": {
+      "sha256": "dbb80190d5022c27088c3351b021b16ecfed537b9397a234ea1eadee7ffea0d7",
+      "records": 96
+    }
+  },
+  "sources": [
+    {
+      "name": "ICMR–National Institute of Nutrition, Indian Food Composition Tables 2017",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf",
+      "sha256": "e87629581a58faca286f4886504bc75f33d6d3771a50fb4e40e2afee2b2b32dd"
+    },
+    {
+      "name": "USDA FoodData Central, SR Legacy CSV April 2018",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+    },
+    {
+      "name": "USDA FoodData Central, FNDDS 2021–2023 JSON",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip",
+      "sha256": "dfb06ae7ddc397ccd570b91c14b75438ab2ba39f64f22d321f61d4a52a77f3eb"
+    }
+  ],
+  "notes": [
+    "IFCT nutrient means from the printed pages of Table 1. IFCT energy is stored in kJ in this bundle.",
+    "FoodData Central nutrient means and units are preserved. Each prepared FNDDS dish uses the published per-100-g record.",
+    "FNDDS ingredient fractions are normalized USDA input weights provided for reference. They do not account for final cooking yield.",
+    "Portion geometry parameters are engineering priors pending weighed calibration data."
+  ]
+}

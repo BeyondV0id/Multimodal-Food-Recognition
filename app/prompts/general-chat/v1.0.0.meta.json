@@ -1,0 +1,7 @@
+{
+  "authors": ["The Invincibles"],
+  "date": "2026-12-10",
+  "change": "Adds conversational help and general food explanations to text-only chats.",
+  "references": ["docs/05-api-contracts.md"],
+  "evaluation": {"fixture_suite": "tests/integration/test_analysis_api.py", "json_validity_rate": null}
+}

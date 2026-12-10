@@ -1,0 +1,12 @@
+{
+  "authors": ["The Invincibles"],
+  "date": "2026-12-09",
+  "change": "Package the documented crop verification prompt for structured vision inference.",
+  "references": ["10.1016/j.crfs.2026.101405"],
+  "evaluation": {
+    "fixture_suite": "tests/unit/test_vision_pipeline.py",
+    "component_f1": null,
+    "json_validity_rate": null,
+    "note": "The annotated development set is pending."
+  }
+}

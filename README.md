@@ -55,7 +55,30 @@ Use Python 3.11 or 3.12 and Node.js 22. Run the commands in your deployment envi
 2. Run `npm ci` and `npm run build` for the frontend. Set `MEAL_API_URL` to the private FastAPI service URL and start Express with `npm start`.
 3. Keep `SQLITE_PATH` and `ARTIFACTS_DIR` on the same persistent volume across deploys. Open the Express URL for the UI or FastAPI's `/docs` for the endpoint reference.
 
-FastAPI initializes the bundled knowledge base on startup. The default runtime is suitable for a single application instance. Keep the API behind private access for a team deployment, since report links grant access to saved results.
+FastAPI initializes the bundled knowledge base on startup. The default runtime supports a single application instance. Set `ALLOW_GUEST=0` for account-only access. With guest access enabled, anyone with a guest report link can open that guest report.
+
+## Accounts, scores and diet plans
+
+Sign-in is local: Argon2id password hashes and an HttpOnly JWT cookie. Accounts, profiles,
+meal-log mirrors and diet plans live in a second database so the analysis store stays
+offline-capable. Start the bundled PostgreSQL with Docker:
+
+```text
+docker compose up -d db
+```
+
+Set `USER_DB_URL=postgresql+psycopg://meal:meal@127.0.0.1:5433/meal` in `.env`, then
+restart FastAPI. Check `accounts.backend` in `GET /v1/meta` for `postgresql`.
+Leave `USER_DB_URL` empty to use `data/users.db` offline. In development, if PostgreSQL
+is unreachable, `GET /healthz` reports `sqlite-fallback` under `checks.accounts`.
+
+Signed-in users get a profile-driven energy/macro target, a daily 0-100 score with its
+components, a seven-day view, and a one-day diet plan. The plan model returns meal names
+and candidate food IDs. Python applies the profile filters, assigns portions, and
+computes nutrients from the knowledge base. Mock mode produces a deterministic
+fallback plan, so the offline demo needs no key. `ALLOW_GUEST=1` keeps anonymous analysis
+working; set it to `0` to require an account. The contract is in
+[Accounts and scoring](docs/14-accounts-and-scoring.md).
 
 ## Methodology
 

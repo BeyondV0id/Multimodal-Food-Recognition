@@ -63,12 +63,12 @@ Each requirement has a verification method: **Test** (automated test), **Inspect
 | NFR-06 | **Privacy.** Images and raw provider outputs shall remain in local storage by default, have a 30-day default retention period, be clearly disclosed when sent to a configured provider, and be removable by the user. | Must | Retention and deletion tests; UI/setting inspection. | Test / Inspection |
 | NFR-07 | **Reliability.** The full `gold_v1` test run shall complete with zero crashes. External dependency failures shall degrade safely to mock/local paths or return an actionable problem response. | Must | Zero-crash evaluation run and fault-injection integration tests. | Analysis / Test |
 | NFR-08 | **Usability and accessibility.** The report shall communicate uncertainty as ranges and confidence labels, expose provenance and limitations, and provide usable text labels and keyboard-operable controls without relying on colour alone. | Should | Five representative report/clarification flows are manually checked using keyboard navigation and non-colour cues. | Demonstration |
-| NFR-09 | **Maintainability and reproducibility.** Domain logic shall remain independent of FastAPI, Streamlit, and LangGraph; thresholds shall have one named source; prompts shall be versioned with evaluation snapshots; and a documented command sequence shall rebuild the index and evaluation tables. | Must | Architecture/code inspection and the quality gate (`ruff`, `mypy`, unit and integration tests, KB validation) pass. | Inspection / Test |
+| NFR-09 | **Maintainability and reproducibility.** Domain logic shall remain independent of FastAPI, the frontend, and LangGraph; thresholds shall have one named source; prompts shall be versioned with evaluation snapshots; and a documented command sequence shall rebuild the index and evaluation tables. | Must | Architecture/code inspection and the quality gate (`ruff`, `mypy`, unit and integration tests, KB validation) pass. | Inspection / Test |
 | NFR-10 | **Deployment constraints.** The prototype shall run CPU-only on a Windows-compatible laptop with 8 GB RAM, using local SQLite and Chroma storage rather than requiring cloud infrastructure. Cold start shall target <= 60 s. | Must | Fresh-machine local-demo check and startup-log measurement. | Demonstration / Analysis |
 
 ## 6. External interface requirements
 
-The FastAPI `/v1` contract is the sole application boundary for both Streamlit and the evaluation harness. The following endpoints are required by the functional requirements:
+The FastAPI `/v1` contract is the sole application boundary for both the React frontend and the evaluation harness. The following endpoints are required by the functional requirements:
 
 | Interface | Purpose | Related requirements |
 |---|---|---|
