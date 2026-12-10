@@ -1,15 +1,5 @@
 # Adaptive Food Recognition and Nutritional Estimation Using Multimodal AI
 
-**Team:** The Invincibles · **Department:** Computer Science and Engineering
-**Institution:** GVP College of Engineering (Autonomous) — Centre for Innovation
-
-| Role | Name | Roll No. | Email | Mobile |
-|---|---|---|---|---|
-| Member | Gottumukkala Sri Abhigna | 323103310081 | 323103310081@gvpce.ac.in | 7799125455 |
-| Member | Jetti Lakshmi Prasanna | 323103310097 | 323103310097@gvpce.ac.in | 7416654959 |
-| Member | Harsha Vardhan Gandepalli | 323103310092 | 323103310092@gvpce.ac.in | 7207644341 |
-| Member | Jami Sranay | 323103310095 | 323103310095@gvpce.ac.in | 9440706190 |
-| Guide | Dr. G. Vani | — | vanig@gvpce.ac.in | 9703031020 |
 
 ---
 
